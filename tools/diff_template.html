@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude’s Constitution: January vs December 2026</title>
+<meta name="claude:search" content="A diff page comparing two versions of Claude’s Constitution, January and December 2026. Readers browse numbered key changes, then the full December text with new and reworded sentences highlighted, then the January text with cuts highlighted. Red and green document comparison, redline, version changes.">
+<meta name="description" content="What changed in Claude’s Constitution between January and December 2026, sentence by sentence.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fff;--paper-2:#f3f3ef;--ink:#0d0d0d;--ink-2:#2b2b28;--muted:#5e5e58;--line:#dcdcd6;--accent:#d92d16;--accent-ink:#b0220f;--mark:#ffe94a;--focus:#1d4ed8;--r:2px;--sans:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+main{width:min(46rem,calc(100% - 32px));margin:0 auto;padding:3.5rem 0 4rem}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}a:hover{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+p{color:var(--ink-2)}
+h1{font-weight:760;font-size:clamp(30px,5vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 .6rem;text-wrap:balance}
+h2{font-weight:720;font-size:21px;line-height:1.2;margin:2rem 0 .8rem;padding-top:.9rem;border-top:1px solid var(--ink)}
+h3{font-weight:600;font-size:16px;line-height:1.35;margin:0 0 .7rem}
+.lede{font-size:17px;margin:.4rem 0}
+.forensic-links,.diff-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:13px;margin:.8rem 0}
+.forensic-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1.25rem 0}
+.forensic-switch a{display:block;border:1px solid var(--ink);padding:.6rem .75rem;line-height:1.35;text-decoration:none;font-weight:700;color:var(--ink)}
+.forensic-switch span{display:block;font:12px/1.5 var(--mono);margin-top:.25rem}
+.forensic-switch a[aria-current=true],.forensic-switch a:hover{background:var(--mark)}
+.forensic-table{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:.6rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-weight:600}thead{background:var(--paper-2)}tbody tr:last-child>*{border-bottom:0}
+.files{table-layout:fixed}.files th:first-child{width:26%}code{font:11px var(--mono)}summary{cursor:pointer;font-weight:600}
+.toc td:first-child{width:3rem}.toc :is(th,td):last-child{width:7.5rem}
+.secs :is(th,td){padding-block:.4rem;overflow-wrap:normal}.secs :is(th,td):nth-child(2){text-align:right}.secs :is(th,td):last-child{width:34%;white-space:nowrap}
+.secs .l1 a{font-weight:700}.secs .l3 td:first-child{padding-left:1.8rem}.secs .l4 td:first-child{padding-left:2.8rem}
+.bar{display:inline-block;width:70px;height:9px;background:var(--paper-2);margin-right:.6rem}.bar i{display:block;height:100%}.bar.g i{background:#4ac26b}.bar.r i{background:#f0837b}
+.small{font-size:12.5px;color:var(--muted);margin:.6rem 0}
+.forensic-change{margin:1.8rem 0;scroll-margin-top:3.5rem}
+.change-number{font:600 13px var(--mono);color:var(--muted)}
+.forensic-diff{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.diff-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;background:var(--paper-2);border-bottom:1px solid var(--line);padding:.5rem .75rem;font:12px/1.6 var(--mono)}
+.diff-row{display:grid;grid-template-columns:30px minmax(0,1fr);font:13px/1.7 var(--mono)}
+.diff-row del,.diff-row ins,.diff-text{display:block;text-decoration:none;white-space:pre-wrap;overflow-wrap:anywhere;padding:.5rem .7rem}
+.diff-sign{text-align:center;padding:.5rem 0;user-select:none}
+.context{background:#fff;color:#424a53}.context .diff-sign{background:var(--paper-2)}
+.removed{background:#ffebe9}.removed .diff-sign{background:#ffd7d5;color:#82071e}
+.added{background:#e6ffec}.added .diff-sign{background:#ccffd8;color:#116329}
+mark{color:inherit;border-radius:2px}.removed mark{background:#ffb8b3}.added mark{background:#8fe8a5}
+.diff-row+.diff-row.context,.context+.diff-row{border-top:1px solid var(--line)}
+.from{display:block;padding:.5rem .7rem 0;font-size:11.5px;color:var(--muted)}.from+*{padding-top:.15rem!important}
+.diff-legend span{padding:1px 6px;border-radius:var(--r)}.diff-legend .exact{background:#8fe8a5}.diff-legend .context{border:1px solid var(--line)}
+.tool{position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line);padding:.6rem 0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:13px}
+.tool label{cursor:pointer}.tool input{accent-color:var(--accent);margin:0 .4rem 0 0;vertical-align:-1px}
+[hidden]{display:none}.only .kept{display:none}
+@media(max-width:600px){main{padding-top:1.8rem}th,td{padding:.45rem .5rem}.files,.secs{font-size:12px}.forensic-switch a{padding:.55rem;font-size:13px}.forensic-switch span{font-size:11px}.diff-row{font-size:12px;grid-template-columns:23px minmax(0,1fr)}.bar{display:none}.secs :is(th,td):last-child{width:auto}.toc :is(th,td):last-child{width:5.5rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>Claude’s Constitution</h1>
+<p class="lede">What changed between January and December 2026? Almost everything was rewritten: by a sentence-by-sentence match, {{CUTPC}} of the January text was cut or heavily rewritten, and {{NEWPC}} of the December text is new or heavily rewritten. It went from about {{W1}} words to {{W2}}.</p>
+<div class="forensic-links"><a href="https://github.com/anthropics/claude-constitution" target="_blank" rel="noopener noreferrer">original repository ↗</a><a href="https://github.com/anthropics/claude-constitution/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Anthropic’s own changelog ↗</a></div>
+<nav class="forensic-switch" aria-label="Comparisons"><a href="#key">Key changes <span>{{COUNT}} picked out</span></a><a href="#december">December text <span>what is new</span></a><a href="#january">January text <span>what was cut</span></a></nav>
+<section><h2>the two files</h2><div class="forensic-table"><table class="files"><thead><tr><th scope="col">file</th><th scope="col">v1 · January</th><th scope="col">v2 · December</th></tr></thead><tbody>{{FILES}}</tbody></table></div>
+<p class="small">Percentages are estimates from automatic sentence matching and leave out headings and contents lists. Each sentence is paired with at most one sentence in the other file, wherever it moved to. A heavily rewritten or merged sentence counts as one cut plus one new, so “cut” does not always mean the idea is gone. Anthropic’s changelog says removed material “doesn’t necessarily reflect a change in our views”.</p></section>
+<div class="diff-legend"><span class="removed">− removed</span><span class="added">+ added</span><span class="exact">darker = exact words changed</span><span class="context">white = kept</span></div>
+<section class="panel" id="key"><h2>{{COUNT}} key changes</h2><p class="small">An editorial selection, not a complete list. Wording is quoted from the files; passages set side by side are the closest counterparts, not always a direct edit, and a blank line can mark skipped text. The last column says whether Anthropic’s changelog mentions the change (“partly” = only as “refining some of the hard constraints”).</p><div class="forensic-table"><table class="toc"><thead><tr><th>#</th><th>change</th><th>in changelog</th></tr></thead><tbody>{{TOC}}</tbody></table></div>{{CARDS}}</section>
+<section class="panel" id="december"><h2>the December text, against January</h2><p class="small">The whole of v2 in reading order. Green alone is new, or too heavily rewritten to match. Red then green is a reworded sentence, with a link to where it stood in v1.</p><div class="tool"><label><input type="checkbox" class="hide" id="hide-new">Hide unchanged text</label><a href="#december">All sections</a></div>{{NEW}}</section>
+<section class="panel" id="january"><h2>the January text, and what was cut</h2><p class="small">The whole of v1 in reading order. Red was cut, or too heavily rewritten to match. White survived, either word for word or reworded.</p><div class="tool"><label><input type="checkbox" class="hide" id="hide-old">Show cuts only</label><a href="#january">All sections</a></div>{{OLD}}</section>
+</main>
+<script>
+{
+  const panels=[...document.querySelectorAll('.panel')],tabs=[...document.querySelectorAll('.forensic-switch a')];
+  const show=()=>{
+    const id=location.hash.slice(1),el=id&&document.getElementById(id);
+    const p=el&&el.closest('.panel')||panels[0];
+    panels.forEach(x=>x.hidden=x!==p);
+    tabs.forEach(t=>t.setAttribute('aria-current',t.hash==='#'+p.id));
+    if(el)el.scrollIntoView();
+  };
+  addEventListener('hashchange',show);
+  document.querySelectorAll('.hide').forEach(c=>{
+    const set=()=>c.closest('.panel').classList.toggle('only',c.checked);
+    c.addEventListener('change',set);set();
+  });
+  show();
+}
+</script>
+</body>
+</html>
