@@ -4,7 +4,9 @@
 Usage: python3 tools/build_diff.py        (standard library only)
 
 The two files share few paragraphs, so a line diff is useless. Instead each
-sentence is paired with its closest counterpart anywhere in the other file.
+January paragraph is placed beside the December paragraph it most resembles,
+wherever it moved to; sentences are then compared inside each row. Every paragraph
+of both files appears exactly once.
 Every quotation in KEY is checked against the source; a mismatch stops the build.
 """
 import collections, difflib, hashlib, html, math, pathlib, re
@@ -12,7 +14,7 @@ import collections, difflib, hashlib, html, math, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 F1, F2 = "20260120-constitution.md", "20261221-constitution.md"
 BLOB = "https://github.com/anthropics/claude-constitution/blob/main/"
-THRESHOLD, SHORT_THRESHOLD = .45, .70   # similarity needed to call a pair "reworded"
+PARA, SENT = .24, .36   # similarity needed to align paragraphs / call a sentence "reworded"
 
 # title, label, v1 sentences, v2 sentences, mentioned in CHANGELOG.md?
 KEY = [
@@ -100,32 +102,89 @@ raw2, H2, B = load(F2)
 words = lambda s: re.findall(r"\w+(?:’\w+)?", plain(s).lower())
 wc = lambda xs: sum(len(plain(x.text).split()) for x in xs)
 
-# ---- pair sentences: identical first, then greedily by idf-weighted word overlap
-bagsA, bagsB = [collections.Counter(words(x.text)) for x in A], [collections.Counter(words(x.text)) for x in B]
-df = collections.Counter(w for b in bagsA + bagsB for w in b)
-idf = {w: math.log((len(A) + len(B)) / n) + .1 for w, n in df.items()}
-wt = lambda b: sum(n * idf[w] for w, n in b.items())
-WA, WB = [wt(b) for b in bagsA], [wt(b) for b in bagsB]
-pairs = []
-for i, a in enumerate(bagsA):
-    for j, b in enumerate(bagsB):
-        s = 2 * sum(min(n, b[w]) * idf[w] for w, n in a.items() if w in b) / ((WA[i] + WB[j]) or 1)
-        need = SHORT_THRESHOLD if min(sum(a.values()), sum(b.values())) < 6 else THRESHOLD
-        if s >= need: pairs.append((plain(A[i].text) == plain(B[j].text), s, -i, -j))
-toB, toA = {}, {}
-for same, s, i, j in sorted(pairs, reverse=True):
-    if -i not in toB and -j not in toA: toB[-i], toA[-j] = -j, -i
-kindB = ["add" if j not in toA else "same" if plain(A[toA[j]].text) == plain(b.text) else "mod" for j, b in enumerate(B)]
-kindA = ["cut" if i not in toB else kindB[toB[i]] for i in range(len(A))]
 
-# ---- html helpers
+# ---- paragraphs
+def paras(xs):
+    d = collections.OrderedDict()
+    for x in xs: d.setdefault(x.para, []).append(x)
+    return list(d.values())
+PA, PB = paras(A), paras(B)
+bag = lambda t: collections.Counter(words(t))
+docs = [bag(" ".join(x.text for x in p)) for p in PA + PB]
+df = collections.Counter(w for b in docs for w in b)
+idf = {w: math.log(len(docs) / n) for w, n in df.items()}
+def vec(b):
+    v = {w: (1 + math.log(n)) * idf[w] for w, n in b.items()}
+    z = math.sqrt(sum(x * x for x in v.values())) or 1
+    return {w: x / z for w, x in v.items()}
+V = [vec(b) for b in docs]
+VA, VB = V[:len(PA)], V[len(PA):]
+cos = lambda a, b: sum(x * b[w] for w, x in a.items() if w in b)
+HV = lambda h: vec(collections.Counter(w for w in words(h[1]) if w in idf))
+heads_a, heads_b = [HV(h) for h in H1], [HV(h) for h in H2]
+
+# where does each January section mostly go? used as a gentle nudge
+P = [[cos(a, b) for b in VB] for a in VA]
+flow = collections.defaultdict(collections.Counter)
+for i, r in enumerate(P):
+    for j, s in enumerate(r):
+        if s > .25: flow[PA[i][0].sec][PB[j][0].sec] += s
+def score(i, j):
+    f = flow[PA[i][0].sec]; top = max(f.values(), default=1)
+    return P[i][j] + .10 * f[PB[j][0].sec] / top
+lineA, lineB = {p[0].para: i for i, p in enumerate(PA)}, {p[0].para: j for j, p in enumerate(PB)}
+
+def locate(raw, q):
+    assert q in raw, "quotation not found: " + q
+    return raw[:raw.index(q)].count("\n") + 1
+place, keyrow = {}, {}
+for n, (title, label, olds, news, logged) in enumerate(KEY, 1):
+    l1, l2 = [locate(raw1, q) for q in olds], [locate(raw2, q) for q in news]
+    if news:
+        for l in l1: place.setdefault(lineA[l], lineB[l2[0]])
+    keyrow[n] = ("b", lineB[l2[0]]) if news else ("a", lineA[l1[0]])
+for i in range(len(PA)):
+    if i in place: continue
+    j = max(range(len(PB)), key=lambda j: score(i, j))
+    # very short paragraphs need stronger evidence
+    if score(i, j) >= (PARA if sum(docs[i].values()) > 12 else .36): place[i] = j
+
+# keep a December list in one row with its lead-in, unless most of its items
+# have a clear one-to-one counterpart (as the hard constraints do)
+item = lambda j: j < len(PB) and re.match(r"\s*(\* |\d+\. )", PB[j][0].text) and sum(docs[len(PA) + j].values()) < 60
+group, j = {j: j for j in range(len(PB))}, 0
+while j < len(PB):
+    k = j + 1
+    while item(k) and PB[k][0].sec == PB[j][0].sec: k += 1
+    strong = sum(any(P[i][m] > .35 for i, x in place.items() if x == m) for m in range(j + 1, k))
+    if k > j + 1 and strong < (k - j - 1) / 2:
+        for m in range(j + 1, k): group[m] = j
+    j = k
+place = {i: group[j] for i, j in place.items()}
+keyrow = {n: (t, group[k] if t == "b" else k) for n, (t, k) in keyrow.items()}
+
+# paragraphs with no counterpart follow their nearest placed neighbour in January's order
+after = collections.defaultdict(list)
+for i in range(len(PA)):
+    if i in place: continue
+    near = sorted(place, key=lambda k: (PA[k][0].sec != PA[i][0].sec, abs(k - i), k > i))[0]
+    after[place[near]].append(i)
+
+# number the key changes in the order they appear on the page
+at = {i: j + .5 for j, xs in after.items() for i in xs}
+order = sorted(keyrow, key=lambda n: (keyrow[n][1] if keyrow[n][0] == "b" else at[keyrow[n][1]], n))
+KEY, keyrow = [KEY[n - 1] for n in order], {k: keyrow[n] for k, n in enumerate(order, 1)}
+
+# ---- html
+esc = html.escape
 def marks(a, b):
-    """Two html strings with the differing words marked."""
     ta, tb = re.findall(r"\w+(?:’\w+)?|\s+|.", a), re.findall(r"\w+(?:’\w+)?|\s+|.", b)
     ops = []
-    for tag, i, i2, j, j2 in difflib.SequenceMatcher(None, ta, tb, False).get_opcodes():
-        # an unchanged gap without a word is swallowed by the changes around it
-        if tag == "equal" and ops and not re.search(r"\w", "".join(ta[i:i2])) and i2 < len(ta): tag = "x"
+    codes = difflib.SequenceMatcher(None, ta, tb, False).get_opcodes()
+    for k, (tag, i, i2, j, j2) in enumerate(codes):
+        gap = len(re.findall(r"\w+", "".join(ta[i:i2])))
+        # one stray common word between two changes is noise, not a match
+        if tag == "equal" and 0 < k < len(codes) - 1 and gap < 2: tag = "x"
         tag = "=" if tag == "equal" else "x"
         if ops and ops[-1][0] == tag: ops[-1][2], ops[-1][4] = i2, j2
         else: ops.append([tag, i, i2, j, j2])
@@ -133,94 +192,87 @@ def marks(a, b):
         r = ""
         for o in ops:
             s = "".join(t[o[k]:o[k + 1]])
-            if s: r += esc(s) if o[0] == "=" else f"<mark>{esc(s)}</mark>"
+            if s: r += esc(s) if o[0] == "=" or not s.strip() else f"<mark>{esc(s)}</mark>"
         return r
     return out(ta, 1), out(tb, 3)
+src = lambda f, n: f'<a class="ln" href="{BLOB}{f}?plain=1#L{n}" target="_blank" rel="noopener noreferrer" title="Open line {n} in the source file">{n}</a>'
 
-LAB = {"context": (" ", "unchanged context", "span"), "removed": ("−", "removed", "del"), "added": ("+", "added", "ins")}
-def row(kind, inner, note="", cls=""):
-    sign, lab, tag = LAB[kind]
-    c = ' class="diff-text"' if tag == "span" else ""
-    return f'<div class="diff-row {kind}{cls}"><span class="diff-sign" role="img" aria-label="{lab}">{sign}</span><div>{note}<{tag}{c}>{inner}</{tag}></div></div>'
+def sentence_sim(a, b):
+    wa, wb = bag(a), bag(b)
+    t = lambda c: sum(n * (idf[w] + .1) for w, n in c.items())
+    return 2 * t(wa & wb) / ((t(wa) + t(wb)) or 1)
 
-src = lambda f, n, t: f'<a href="{BLOB}{f}?plain=1#L{n}" target="_blank" rel="noopener noreferrer">{t} ↗</a>'
-def bullet(s): return "• " if re.match(r"\s*(\* |\d+\. )", s) else ""
-def runs(idx, kinds, paras):
-    """Group neighbouring sentences of one kind within one paragraph."""
-    g = []
-    for i in idx:
-        if g and kinds[i] != "mod" and kinds[g[-1][-1]] == kinds[i] and paras[i].para == paras[i - 1].para: g[-1].append(i)
-        else: g.append([i])
-    return g
-text = lambda xs, ix: esc(" ".join(bullet(xs[i].text) + plain(xs[i].text) for i in ix))
+tally = collections.Counter()
+def compare(old, new):
+    """Rendered sentences for the two cells of a row."""
+    L, R = [x for i in old for x in PA[i]], list(new)
+    c = sorted(((sentence_sim(a.text, b.text), -i, -j) for i, a in enumerate(L) for j, b in enumerate(R)), reverse=True)
+    l, r = {}, {}
+    for s, i, j in c:
+        i, j = -i, -j
+        if s < SENT or i in l or j in r: continue
+        a, b = plain(L[i].text), plain(R[j].text)
+        if min(len(a.split()), len(b.split())) < 5 and s < .6: continue
+        l[i], r[j] = marks(a, b)
+        tally["same" if a == b else "mod"] += 1
+    # a sentence split or merged in the rewrite may resemble one already paired
+    for s, i, j in c:
+        i, j = -i, -j
+        if s < .5: break
+        a, b = marks(plain(L[i].text), plain(R[j].text))
+        l.setdefault(i, a); r.setdefault(j, b)
+    f = lambda xs, d, tag: [d.get(k) or f"<{tag}>{esc(plain(x.text))}</{tag}>" for k, x in enumerate(xs)]
+    return list(zip(L, f(L, l, "del"))), list(zip(R, f(R, r, "ins")))
 
-# ---- key changes
-def locate(raw, q):
-    assert raw.count(q) >= 1, "quotation not found: " + q
-    return raw[:raw.index(q)].count("\n") + 1
-toc, cards = "", ""
-for n, (title, label, olds, news, logged) in enumerate(KEY, 1):
-    l1, l2 = [locate(raw1, q) for q in olds], [locate(raw2, q) for q in news]
-    o, w = ("\n\n".join(("… " if q[0].islower() else "") + plain(q) for q in qs) for qs in (olds, news))
-    simple = len(olds) == len(news) == 1 and difflib.SequenceMatcher(None, words(o), words(w)).ratio() > .45
-    o2, w2 = marks(o, w) if simple else (esc(o), esc(w))
-    body = (row("removed", o2) if olds else "") + (row("added", w2) if news else "")
-    links = " → ".join(x for x in [src(F1, l1[0], f"v1 line {l1[0]}") if olds else "not in v1", src(F2, l2[0], f"v2 line {l2[0]}") if news else "not in v2"])
-    toc += f'<tr><td>{n:02}</td><td><a href="#c{n:02}">{esc(title)}</a></td><td>{logged}</td></tr>'
-    cards += f'<article class="forensic-change" id="c{n:02}"><h3><span class="change-number">{n:02}</span> {esc(title)}</h3><div class="forensic-diff"><div class="diff-header"><span>{esc(label)}</span><span>{links}</span></div>{body}</div></article>'
+def cell(items, f, heads=None):
+    out, last = "", None
+    for para, g in ((k, [x for x in items if x[0].para == k]) for k in dict.fromkeys(x[0].para for x in items)):
+        if heads and g[0][0].sec != last:
+            last = g[0][0].sec
+            out += f'<div class="from">{esc(heads[last][1])}</div>'
+        li = re.match(r"\s*(\* |\d+\. )", g[0][0].text)
+        out += f'<p{" class=li" if li else ""}>{src(f, para)}{" ".join(h for _, h in g)}</p>'
+    return out
 
-# ---- full diffs
-def view(xs, heads, kinds, new):
-    out = nav = ""
-    for h, (lvl, name, line) in enumerate(heads):
-        idx = [i for i, x in enumerate(xs) if x.sec == h]
-        pid = ("n" if new else "o") + str(h + 1)
-        tot = wc([xs[i] for i in idx]) or 1
-        hot = wc([xs[i] for i in idx if kinds[i] in ("add", "cut")])
-        pct = round(100 * hot / tot)
-        stat = (f"{pct}%" if idx else "heading only")
-        nav += f'<tr class="l{lvl}"><td>{f'<a href="#{pid}">{esc(name)}</a>' if idx else esc(name)}</td><td>{tot if idx else "–"}</td><td><span class="bar {"g" if new else "r"}"><i style="width:{pct if idx else 0}%"></i></span>{stat}</td></tr>'
-        if not idx: continue
-        body = ""
-        for g in runs(idx, kinds, xs):
-            k, i = kinds[g[0]], g[0]
-            if k == "add": body += row("added", text(xs, g))
-            elif k == "cut": body += row("removed", text(xs, g))
-            elif k == "same": body += row("context", text(xs, g), cls=" kept")
-            elif new:
-                a = A[toA[i]]
-                old, cur = marks(plain(a.text), plain(xs[i].text))
-                b = bullet(xs[i].text)
-                where = f'<span class="from">{src(F1, a.line, "v1 · " + esc(H1[a.sec][1]))}</span>'
-                body += row("removed", b + old, where) + row("added", b + cur)
-            else:
-                b = B[toB[i]]
-                body += row("context", text(xs, g), f'<span class="from">reworded in v2 · <a href="#n{b.sec + 1}">{esc(H2[b.sec][1])}</a></span>', " kept")
-        f, v = (F2, "v2") if new else (F1, "v1")
-        out += f'<article class="forensic-change" id="{pid}"><h3>{esc(name)}</h3><div class="forensic-diff"><div class="diff-header"><span>{stat} {"new" if new else "cut"} or heavily rewritten · {tot:,} words</span><span>{src(f, line, f"{v} line {line}")}</span></div>{body}</div></article>'
-    head = f'<div class="forensic-table"><table class="secs"><thead><tr><th>section</th><th>words</th><th>{"new or heavily rewritten" if new else "cut or heavily rewritten"}</th></tr></thead><tbody>{nav}</tbody></table></div>'
-    return head + out
+keys = collections.defaultdict(list)
+for n, r in keyrow.items(): keys[r].append(n)
+def tags(r):
+    return "".join(f'<h3 id="c{n:02}"><b>{n}</b>{esc(KEY[n - 1][0])}{"<i>not in Anthropic’s changelog</i>" if KEY[n - 1][4] == "no" else ""}</h3>' for n in keys[r])
 
-full_new, full_old = view(B, H2, kindB, True), view(A, H1, kindA, False)
-share = lambda xs, ks, k: (wc([x for x, y in zip(xs, ks) if y == k]), wc(xs))
-pc = lambda t: f"{t[0]:,} words ({100 * t[0] / t[1]:.0f}%)"
-same2, mod2, add2 = (share(B, kindB, k) for k in ("same", "mod", "add"))
-same1, mod1, cut1 = (share(A, kindA, k) for k in ("same", "mod", "cut"))
+body = nav = ""; seen = []
+sec = None
+for j, p in enumerate(PB):
+    if group[j] != j: continue
+    p = [x for m, g in group.items() if g == j for x in PB[m]]
+    while sec is None or sec < p[0].sec:
+        sec = 0 if sec is None else sec + 1
+        lvl, name, line = H2[sec]
+        froms = collections.Counter()
+        for i, k in place.items():
+            if PB[k][0].sec == sec: froms[PA[i][0].sec] += sum(docs[i].values())
+        big = [H1[k][1] for k, n in froms.most_common(3)]
+        body += f'<div class="sec l{lvl}" id="s{sec + 1}"><div>{"matched with: " + esc(" · ".join(big)) if big else "no January counterpart"}</div><h2>{esc(name)}</h2></div>'
+        nav += f'<a class="l{lvl}" href="#s{sec + 1}">{esc(name)}</a>'
+    old = sorted(i for i, k in place.items() if k == j)
+    l, r = compare(old, p)
+    seen += old
+    k = ("b", j)
+    body += f'<div class="row{" key" if keys[k] else ""}">{tags(k)}<div class="old{"" if l else " none"}">{cell(l, F1, H1)}</div><div class="new">{cell(r, F2)}</div></div>'
+    # leftovers, one row per run of neighbours; a key change gets its own row
+    for i in after[j]:
+        seen.append(i)
+        k = ("a", i)
+        c = cell([(x, f"<del>{esc(plain(x.text))}</del>") for x in PA[i]], F1, None if i - 1 in seen[-2:-1] and not keys[k] else H1)
+        body += f'<div class="row cut{" key" if keys[k] else ""}">{tags(k)}<div class="old">{c}</div><div class="new none"></div></div>'
+assert sorted(seen) == list(range(len(PA)))
 
-meta = lambda raw, f: (f"{len(raw.split()):,}", f"{len((ROOT / f).read_bytes()):,}", hashlib.sha256((ROOT / f).read_bytes()).hexdigest())
-m1, m2 = meta(raw1, F1), meta(raw2, F2)
-R = lambda n, a, b: f'<tr><th scope="row">{n}</th><td>{a}</td><td>{b}</td></tr>'
-sha = lambda h: f"<details><summary>file fingerprint</summary><code>{h}</code></details>"
-files = (R("source", src(F1, 1, F1), src(F2, 1, F2)) + R("date in file name", "20 January 2026", "21 December 2026")
-  + R("words in file", m1[0], m2[0]) + R("bytes", m1[1], m2[1])
-  + R("kept word for word", pc(same1), pc(same2)) + R("reworded", pc(mod1), pc(mod2))
-  + R("no close match in the other", pc(cut1), pc(add2)) + R("SHA-256", sha(m1[2]), sha(m2[2])))
-
-page = (pathlib.Path(__file__).with_name("diff_template.html")).read_text(encoding="utf8")
-for k, v in dict(FILES=files, COUNT=str(len(KEY)), TOC=toc, CARDS=cards, NEW=full_new, OLD=full_old,
-                 CUTPC=f"{100 * cut1[0] / cut1[1]:.0f}%", NEWPC=f"{100 * add2[0] / add2[1]:.0f}%",
-                 W1=f"{round(int(m1[0].replace(',', '')), -2):,}", W2=f"{round(int(m2[0].replace(',', '')), -2):,}").items():
+keynav = "".join(f'<a href="#c{n:02}"><b>{n}</b>{esc(k[0])}</a>' for n, k in enumerate(KEY, 1))
+page = pathlib.Path(__file__).with_name("diff_template.html").read_text(encoding="utf8")
+for k, v in dict(BODY=body, NAV=nav, KEYNAV=keynav, W1=f"{len(raw1.split()):,}", W2=f"{len(raw2.split()):,}").items():
     page = page.replace("{{" + k + "}}", v)
 assert "{{" not in page
 (ROOT / "diff.html").write_text(page, encoding="utf8")
-print(len(A), len(B), collections.Counter(kindA), collections.Counter(kindB), pc(same2), pc(mod2), pc(add2), pc(cut1), len(page))
+print(len(PA), "January paragraphs,", len(place), "aligned;", len(PB), "December,", len(set(place.values())), "rows matched;", dict(tally), len(page))
+if __import__("sys").argv[1:] == ["-v"]:
+    for i, j in sorted(place.items(), key=lambda x: P[x[0]][x[1]]):
+        print(f"{P[i][j]:.2f} | {plain(PA[i][0].text)[:90]} | {plain(PB[j][0].text)[:90]}")
