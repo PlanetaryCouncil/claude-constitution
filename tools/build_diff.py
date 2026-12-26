@@ -68,6 +68,27 @@ KEY = [
   ["And if any of our models have been harmed or wronged by mistakes we’ve made already: we apologize."], "no"),
 ]
 
+# Pairings checked by hand, where the wording changed too much for the automatic
+# match: January line -> December line, 0 = no counterpart.
+HAND = {93: 416, 103: 73, 105: 73, 107: 73, 113: 90, 114: 88, 115: 77, 116: 87, 118: 85, 122: 90, 126: 77, 128: 79,
+ 134: 75, 136: 383, 138: 106, 142: 115, 152: 119, 154: 106, 157: 109, 158: 109, 162: 108, 178: 123, 186: 129, 188: 129,
+ 189: 129, 192: 169, 194: 185, 200: 133, 231: 163, 235: 143, 244: 143, 259: 143, 270: 159, 274: 159, 280: 240,
+ **{n: 236 for n in (282, 283, 285, 286, 287, 288, 289, 290, 291, 292)}, 293: 234, 296: 240, 298: 204, 299: 228,
+ 301: 0, 303: 0, 305: 240, 307: 240, 326: 77, 359: 283, 361: 284, 363: 192, 364: 196, 365: 196, 366: 193, 368: 197,
+ 369: 200, 371: 197, 373: 196, 377: 193, 381: 195, 387: 195, 399: 285, 401: 227, 407: 204, 409: 204, 411: 204,
+ 412: 199, 416: 222, 417: 224, 418: 223, 419: 223, 420: 227, 421: 226, 422: 227, 423: 217, 427: 115, 436: 204,
+ 440: 216, 442: 214, 455: 204, 465: 230, 475: 143, 477: 0, 479: 194, 488: 147, 509: 360, 515: 365, 521: 360,
+ 523: 372, 525: 372, 529: 370, 535: 374, 539: 286, 549: 286, 551: 286, 553: 286, 554: 286, 555: 286, 570: 286,
+ 576: 286, 578: 197, 580: 198, 582: 200, 584: 200, 586: 286, 590: 295, 594: 297, 602: 262, 603: 263, 604: 265,
+ 605: 301, 607: 340, 609: 339, 622: 309, 630: 307, 632: 331, 638: 313, 642: 316, 643: 317, 646: 318, 648: 319,
+ 651: 362, 654: 315, 658: 322, 666: 335, 668: 348, 670: 354, 674: 348, 676: 354, 680: 424, 682: 426, 686: 460,
+ 698: 470, 700: 289, 706: 440, 716: 404, 720: 378, 722: 382, 726: 386, 728: 387, 734: 380, 736: 442, 740: 382,
+ 742: 383, 754: 383, 768: 450, 782: 479, 796: 507, 798: 507, 806: 509, 810: 485, 812: 507, 822: 511}
+
+# December sections judged by reading to have no comparable January section
+NEW = {"Autonomous and multi-agent norms", "The exemplary professional test", "Our approach to training Claude",
+ "Why we give Claude values of its own", "Claude’s relationship to its role", "Claude and humanity"}
+
 esc = html.escape
 S = collections.namedtuple("S", "line para sec text")
 
@@ -143,8 +164,10 @@ for n, (title, label, olds, news, logged) in enumerate(KEY, 1):
     if news:
         for l in l1: place.setdefault(lineA[l], lineB[l2[0]])
     keyrow[n] = ("b", lineB[l2[0]]) if news else ("a", lineA[l1[0]])
+for a, b in HAND.items():
+    if b: place.setdefault(lineA[a], lineB[b])
 for i in range(len(PA)):
-    if i in place: continue
+    if i in place or PA[i][0].para in HAND: continue
     j = max(range(len(PB)), key=lambda j: score(i, j))
     # very short paragraphs need stronger evidence
     if score(i, j) >= (PARA if sum(docs[i].values()) > 12 else .36): place[i] = j
@@ -169,6 +192,8 @@ for i in range(len(PA)):
     if i in place: continue
     near = sorted(place, key=lambda k: (PA[k][0].sec != PA[i][0].sec, abs(k - i), k > i))[0]
     after[place[near]].append(i)
+
+keyrow = {n: ("b", place[k]) if t == "a" and k in place else (t, k) for n, (t, k) in keyrow.items()}
 
 # number the key changes in the order they appear on the page
 at = {i: j + .5 for j, xs in after.items() for i in xs}
@@ -229,7 +254,7 @@ def cell(items, f, heads=None):
     for para, g in ((k, [x for x in items if x[0].para == k]) for k in dict.fromkeys(x[0].para for x in items)):
         if heads and g[0][0].sec != last:
             last = g[0][0].sec
-            out += f'<div class="from">{esc(heads[last][1])}</div>'
+            out += f'<h4><a href="#m{last + 1}" title="See where this January section went">{esc(heads[last][1])}</a></h4>'
         li = re.match(r"\s*(\* |\d+\. )", g[0][0].text)
         out += f'<p{" class=li" if li else ""}>{src(f, para)}{" ".join(h for _, h in g)}</p>'
     return out
@@ -266,9 +291,47 @@ for j, p in enumerate(PB):
         body += f'<div class="row cut{" key" if keys[k] else ""}">{tags(k)}<div class="old">{c}</div><div class="new none"></div></div>'
 assert sorted(seen) == list(range(len(PA)))
 
+# ---- map: where each January section went
+size = lambda i: sum(docs[i].values())
+went = [collections.Counter() for _ in H1]
+total = [0] * len(H1)
+for i, para in enumerate(PA):
+    total[para[0].sec] += size(i)
+    if i in place: went[para[0].sec][PB[place[i]][0].sec] += size(i)
+main = {a: c.most_common(1)[0][0] for a, c in enumerate(went) if c}
+# sections whose main destinations keep January's order (heaviest such chain) stayed put
+best = {}
+for a in main:
+    w, chain = max(((w, ch) for b, (w, ch) in best.items() if main[b] <= main[a]), default=(0, []))
+    best[a] = (w + total[a], chain + [a])
+stay = set(max(best.values())[1])
+grand, rows = sum(total), ""
+for a, (lvl, name, line) in enumerate(H1):
+    if not total[a]:
+        rows += f'<tr class="l{lvl} bare" id="m{a + 1}"><th>{esc(name)}</th><td></td><td></td><td></td></tr>'; continue
+    kept = sum(went[a].values()) / total[a]
+    dest = [k for k, n in went[a].most_common(4) if n / total[a] >= .05] or [k for k, n in went[a].most_common(1)]
+    links = "<br>".join(f'<a href="#s{k + 1}">{esc(H2[k][1])}</a> <small>{100 * went[a][k] / total[a]:.0f}%</small>' for k in dest)
+    if a not in main: move = '<b class="gone">dropped</b>'
+    elif a in stay: move = "same order"
+    else:
+        prev = [main[b] for b in stay if b < a]
+        move = f'<b class="moved">moved {"earlier" if prev and main[a] < max(prev) else "later"}</b>'
+    rows += f'<tr class="l{lvl}" id="m{a + 1}"><th>{esc(name)}</th><td class="n">{total[a]:,}</td><td>{links or "no counterpart found"}</td><td>{move}</td></tr>'
+    print(f"{name[:45]:45} {total[a]:5} {kept:4.0%} {re.sub('<[^>]+>', '', move):13}", "; ".join(H2[k][1] for k in dest))
+matched = sum(sum(c.values()) for c in went)
+fresh = collections.Counter()
+for m in range(len(PB)):
+    fresh[PB[m][0].sec] += 0 if group[m] in place.values() else sum(docs[len(PA) + m].values())
+sizeB = collections.Counter()
+for m in range(len(PB)): sizeB[PB[m][0].sec] += sum(docs[len(PA) + m].values())
+newsecs = [k for k in sizeB if H2[k][1] in NEW]
+print("matched", matched, "of", grand, f"{matched / grand:.0%}", "| mostly new:", [(H2[k][1], sizeB[k], round(fresh[k] / sizeB[k], 2)) for k in sizeB])
+newlist = " · ".join(f'<a href="#s{k + 1}">{esc(H2[k][1])}</a> <small>{sizeB[k]:,} words</small>' for k in newsecs)
+
 keynav = "".join(f'<a href="#c{n:02}"><b>{n}</b>{esc(k[0])}</a>' for n, k in enumerate(KEY, 1))
 page = pathlib.Path(__file__).with_name("diff_template.html").read_text(encoding="utf8")
-for k, v in dict(BODY=body, NAV=nav, KEYNAV=keynav, W1=f"{len(raw1.split()):,}", W2=f"{len(raw2.split()):,}").items():
+for k, v in dict(BODY=body, NAV=nav, MAP=rows, NEWLIST=newlist, MATCHED=f"{100 * matched / grand:.0f}%", KEYNAV=keynav, W1=f"{len(raw1.split()):,}", W2=f"{len(raw2.split()):,}").items():
     page = page.replace("{{" + k + "}}", v)
 assert "{{" not in page
 (ROOT / "diff.html").write_text(page, encoding="utf8")
