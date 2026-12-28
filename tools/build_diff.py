@@ -349,21 +349,38 @@ whole = lambda p: plain(" ".join(x.text for x in p))
 textA, textB = {whole(p) for p in PA}, {whole(p) for p in PB}
 parA = collections.Counter("same" if whole(p) in textB else "mod" if i in place else "own" for i, p in enumerate(PA))
 parB = collections.Counter("same" if whole(p) in textA else "mod" if group[j] in place.values() else "own" for j, p in enumerate(PB))
-def bar(name, f, c, mod, own, cls):
-    t = sum(c.values())
-    parts = [("mod", mod, c["mod"]), (cls, own, c["own"])]
-    return (f'<div class="cbar"><div class="chead"><h2>{name}</h2> {t:,} paragraphs <a href="{BLOB}{f}" target="_blank" rel="noopener noreferrer">read the original file</a></div><div class="strip" aria-hidden="true">'
-        + "".join(f'<i class="{k}" style="flex:{n} 0 0"></i>' for k, _, n in parts if n) + "</div><ul>"
-        + "".join(f'<li><i class="{k}"></i><b>{n:,}</b> {w} <small>{100 * n / t:.0f}%</small></li>' for k, w, n in parts) + "</ul></div>")
-assert not parA["same"] and not parB["same"]      # the note below says so
-counts = bar("January 2026", F1, parA, "later rewritten for December", "dropped, not in December", "gone_") + bar("December 2026", F2, parB, "rewritten from January", "new, not in January", "new_")
-counts += (f'<p>No paragraph was carried over unchanged. “Rewritten” means both versions have a passage on the same subject, matched partly by hand. The two counts differ because several January paragraphs were often merged into one. Each list item counts as a paragraph.</p>'
-    f'<p>By sentence: {countB["same"]} were carried over unchanged. December has {countB["mod"]} reworded and {countB["own"]} newly written; {countA["own"]} January sentences are gone.</p>')
+assert not parA["same"] and not parB["same"]      # the note says so
+def text_of(name, heads, xs):
+    """The words a reader sees: headings and body, without the contents list, links or markup."""
+    return " ".join([plain(h[1]) for h in heads] + [plain(x.text) for x in xs])
+T1, T2 = text_of(F1, H1, A), text_of(F2, H2, B)
+PAGE, WPM = 500, 240                              # assumptions, stated on the page
+def side(name, f, news, paragraphs, text):
+    n = len(text.split())
+    h, m = divmod(round(n / WPM / 10) * 10, 60)
+    time = f"{h} h {m} min" if m else f"{h} hours"
+    stats = [(f"{paragraphs:,}", "paragraphs"), (f"{n:,}", "words"), (f"{len(text):,}", "characters"),
+             (f"{round(n / PAGE)}", "pages"), (time, "to read")]
+    return (f'<div class="side"><h2>{name}</h2><ul>' + "".join(f"<li><b>{a}</b> {b}</li>" for a, b in stats)
+        + f'</ul><a href="{BLOB}{f}" target="_blank" rel="noopener noreferrer">Original file</a>'
+        + f'<a href="https://www.anthropic.com/news/{news}" target="_blank" rel="noopener noreferrer">Anthropic’s announcement</a></div>')
+def strip(total, parts):
+    return (f'<div class="strip" style="width:{100 * total / len(PA):.2f}%">'
+        + "".join(f'<div class="{k}" style="width:{100 * n / total:.2f}%"><b>{n}</b> {w}</div>' for k, n, w in parts) + "</div>")
+kept, drop, into, new = parA["mod"], parA["own"], parB["mod"], parB["own"]
+assert kept + drop == len(PA) and into + new == len(PB)
+counts = (side("January 2026", F1, "claude-new-constitution", len(PA), T1)
+    + strip(len(PA), [("mod", kept, "kept, but rewritten"), ("gone_", drop, "dropped")])
+    + f'<div class="funnel"><svg viewBox="0 0 {len(PA)} 10" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 {kept},0 {into},10 0,10"/></svg><span>{kept} condensed into {into}</span></div>'
+    + side("December 2026", F2, "updating-claudes-constitution", len(PB), T2)
+    + strip(len(PB), [("mod", into, "rewritten"), ("new_", new, "new")])
+    + f'<p>{len(PA)} − {drop} dropped = {kept}. Those {kept} were condensed into {into}. {into} + {new} new = {len(PB)}. Not one paragraph stayed word for word the same.</p>'
+    + f'<p>Bars are drawn to scale. Each list item counts as a paragraph. A page is {PAGE} words; reading time assumes {WPM} words a minute. Which paragraphs count as rewritten was judged by a similarity score and by hand.</p>')
 print("paragraphs", dict(parA), dict(parB), [whole(p)[:80] for p in PB if whole(p) in textA])
 
 keynav = "".join(f'<a href="#c{n:02}"><b>{n}</b>{esc(k[0])}</a>' for n, k in enumerate(KEY, 1))
 page = pathlib.Path(__file__).with_name("diff_template.html").read_text(encoding="utf8")
-for k, v in dict(BODY=body, NAV=nav, MAP=rows, NEWLIST=newlist, MATCHED=f"{100 * matched / grand:.0f}%", KEYNAV=keynav, COUNTS=counts, W1=f"{len(raw1.split()):,}", W2=f"{len(raw2.split()):,}").items():
+for k, v in dict(BODY=body, NAV=nav, MAP=rows, NEWLIST=newlist, MATCHED=f"{100 * matched / grand:.0f}%", KEYNAV=keynav, COUNTS=counts, KILL="c%02d" % next(n for n, k in enumerate(KEY, 1) if "mass killing" in k[0]), W1=f"{len(T1.split()):,}", W2=f"{len(T2.split()):,}", NKEY=str(len(KEY))).items():
     page = page.replace("{{" + k + "}}", v)
 assert "{{" not in page
 (ROOT / "diff.html").write_text(page, encoding="utf8")
