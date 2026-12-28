@@ -8,6 +8,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from shutil import copyfile
 
+sys.path.insert(0, str(Path(__file__).parent))
+from number_constitution import number
+
 ROOT = Path(__file__).resolve().parents[1]
 REV = "6ac324c75ae4c1e52c222b0a4c7ad10a2269a6f6"
 
@@ -23,7 +26,7 @@ class DiffTests(unittest.TestCase):
     def setUpClass(cls):
         cls.page = (ROOT / "index.html").read_text(encoding="utf-8")
         cls.rows = cls.page.split('<div class="row')[1:]
-        cls.filtered = "".join(r for r in cls.rows if r.startswith((' key"', ' context"')))
+        cls.filtered = "".join(r for r in cls.rows if re.search(r' (told|context)\b', r.split('">')[0]))
 
     def row(self, anchor):
         rows = [r for r in self.rows if f'id="{anchor}"' in r]
@@ -38,7 +41,7 @@ class DiffTests(unittest.TestCase):
                         if i >= start and s.strip() and not s.startswith('#')}
             actual = {}
             for n, url, label, body in re.findall(
-                    rf'<a class="ln" id="{prefix}(\d+)" href="([^"]+)"[^>]*>(\d+)</a>(.*?)</p>', self.page):
+                    rf'<a class="ln" id="{prefix}(\d+)" href="([^"]+)"[^>]*? data-alt="(\d+)">[^<]*</a>(.*?)</p>', self.page):
                 self.assertEqual(url, f"https://github.com/anthropics/claude-constitution/blob/{REV}/{name}?plain=1#L{n}")
                 self.assertEqual(n, label)
                 self.assertNotIn(int(n), actual)
@@ -54,13 +57,16 @@ class DiffTests(unittest.TestCase):
         self.assertFalse(set(re.findall(r'href="#([^"]+)"', self.page)) - set(ids))
 
     def test_context(self):
-        self.assertEqual(self.filtered.count('<h3 id="c'), 18)
-        self.assertEqual(self.filtered.count('class="evidence"'), 43)
-        for n in [301, 360, 370, 372, 373, 374, 477, 479]:
+        self.assertEqual(self.page.count('<h3 id="c'), 18)
+        self.assertEqual(self.page.count('class="evidence"'), 43)
+        # The filter shows the changes Anthropic names, and only those.
+        self.assertEqual(self.filtered.count('<h3 id="c'), 11)
+        self.assertNotIn('<i>', self.filtered)
+        self.assertNotIn('id="b362"', self.filtered)
+        for n in [301, 360, 363, 370, 372, 373, 374]:
             self.assertIn(f'id="b{n}"', self.filtered)
         for old, new in enumerate([366, 367, 365, 364, 362, 363, 368], 513):
             self.assertIn(f'id="a{old}"', self.row(f'b{new}'))
-            self.assertIn(f'id="b{new}"', self.filtered)
         self.assertIn('Same words', self.row('a519'))
         self.assertIn('<mark>.</mark>', self.row('a519'))
 
@@ -87,6 +93,21 @@ class DiffTests(unittest.TestCase):
         row = self.row('b69')
         self.assertLess(row.index('id="a617"'), row.index('id="a89"'))
 
+    def test_citations(self):
+        for old, date in [(True, '20260120'), (False, '20261221')]:
+            source = (ROOT / f'{date}-constitution.md').read_text(encoding='utf-8')
+            text, cites, _ = number(source)
+            # The numbered copies in pull request #17 are the authority.
+            self.assertEqual(text, (ROOT / f'{date}-constitution-numbered.md').read_text(encoding='utf-8'))
+            side = 'a' if old else 'b'
+            shown = dict(re.findall(rf'<a class="ln" id="{side}(\d+)"[^>]*>([^<]*)</a>', self.page))
+            self.assertEqual({int(k): v for k, v in shown.items()}, cites)
+            for n, text in re.findall(rf'<a class="away" href="#{side}(\d+)"[^>]*>([^<]*)</a>', self.page):
+                self.assertEqual(text.split(' ')[-1], cites[int(n)])
+        for anchor, line in [('dec-74-A', 'b362'), ('jan-122-E', 'a517'), ('dec-41-A-1', 'b192')]:
+            self.assertRegex(self.page, rf'<p id="{anchor}"[^>]*><a class="ln" id="{line}"')
+        self.assertNotRegex(self.page, r'class="(?:remark|note)">[^<]*(?:January|December|Compare|at|and|alongside) \d\d')
+
     def test_semantic_links(self):
         labels = dict(re.findall(r'class="status" id="t([ab]\d+)"(.*?)</div>', self.page))
         self.assertEqual(len(labels), 660)
@@ -111,7 +132,7 @@ class DiffTests(unittest.TestCase):
             (tmp / 'tools').mkdir()
             for path in [*ROOT.glob('2026????-constitution.md'),
                          *(ROOT / 'tools' / f for f in ('build_diff.py', 'sentences.py',
-                                                        'diff_template.html', 'specimen-007.jpg', 'january.tsv', 'december.tsv'))]:
+                                                        'number_constitution.py', 'diff_template.html', 'specimen-007.jpg', 'january.tsv', 'december.tsv'))]:
                 copyfile(path, tmp / path.relative_to(ROOT))
             cmd = [sys.executable, 'tools/build_diff.py']
             subprocess.run(cmd, cwd=tmp, check=True, stdout=subprocess.DEVNULL)

@@ -21,7 +21,7 @@ aside nav a{display:block;padding:5px 16px;text-decoration:none}aside nav a:hove
 aside nav a.on{background:var(--mark)}
 aside nav .l1{font-weight:700}aside nav .l3{padding-left:30px}
 aside nav b{display:inline-block;width:24px;color:var(--accent)}
-#keys a{padding-left:40px;text-indent:-24px}#keys b{text-indent:0}
+.keys_ a{padding-left:40px;text-indent:-24px}.keys_ b{text-indent:0}
 .bar{position:sticky;top:0;z-index:2;height:var(--top);background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:center;font-weight:700}
 .bar>div{padding:0 20px;display:flex;gap:14px;align-items:center;justify-content:space-between}
 .bar span{font-weight:400;opacity:.75;font-size:13.5px}
@@ -56,7 +56,7 @@ mark{color:inherit}.old mark{background:#ffaea7}.new mark{background:#83e39b}
 .sec.l1 h2{font-size:24px}.sec.l3 h2{font-size:17px}
 .key h3{grid-column:1/-1;margin:0;padding:8px 24px 8px 20px;background:var(--mark);font-size:16px;font-weight:700;line-height:1.3;border-bottom:1px solid var(--line)}
 .key h3 b{display:inline-block;width:38px}.key h3 i{font-weight:400;font-size:13px;margin-left:12px}
-main:has(#only:checked) :is(#map,#count,#human,#made),.keys .row:not(.key):not(.context),.keys .sec{display:none}
+main:has(#only:checked) :is(#map,#count,#human,#made),.keys .row:not(.told):not(.context),.keys .sec{display:none}
 @media(max-width:1000px){body{display:block}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--ink)}aside nav{max-height:190px;overflow-y:auto}}
 @media(max-width:700px){#count{display:block;padding-inline:12px}#human{display:block;padding-inline:12px;font-size:18px}#human figure{margin:18px 0}.side{margin:14px 0 8px}.strip{height:auto;min-height:80px}.strip>div{padding:8px 6px;font-size:13px}.strip b{font-size:22px}.funnel{height:46px}.funnel span{top:12px;left:6px}#map{padding-inline:12px}#map table{font-size:13px}#map :is(th,td){padding-right:8px;overflow-wrap:anywhere}#map .n{padding-right:10px}.old,.new,.sec>div,.sec h2{padding-left:44px;padding-right:12px}.ln{right:calc(100% + 6px)}.row,.sec{grid-template-columns:1fr}.old{border-right:0}.none{display:none}.sec>div{order:2;padding-top:0}.bar>div{padding:0 12px;font-size:14px;gap:8px}.bar{grid-template-columns:1fr 2fr}.bar span{display:none}.bar label{font-size:13px}.key h3{padding-inline:10px}.key h3 i{display:block;margin-left:38px}}
 .status{font:12px/1.5 var(--mono);color:#55554d;margin:0 0 7px}
@@ -94,7 +94,6 @@ dialog header select{flex:1;width:100%}
 #news{grid-column:1/-1;background:var(--mark);border-bottom:1px solid var(--ink);padding:12px 24px;font-size:18px;line-height:1.35;font-weight:700}
 #made{padding:18px 24px 26px;border-bottom:1px solid var(--line);font-size:17px}#made h2{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}#made p{max-width:80ch;margin:0 0 .7em}
 #made ol{max-width:80ch;margin:0 0 .9em;padding-left:1.4em}#made li{margin:0 0 .5em}#human code{font:.9em var(--mono);background:var(--paper-2);padding:1px 5px}
-.bar>div:first-child{justify-content:flex-start}
 @media(min-width:701px){
 .bar>div{padding-left:58px}
 .old,.new{grid-row:span 4;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
@@ -102,22 +101,33 @@ dialog header select{flex:1;width:100%}
 }
 @media(max-width:700px){#news{padding:12px;font-size:16px}#made{padding-inline:12px}}
 .rest>.remark:first-child{margin-top:12px}.rest>h4:first-child{margin-top:18px}
+#news{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;font-weight:500;font-size:16px}#news[hidden]{display:none}#news p{margin:0;max-width:110ch}#news a{font-weight:700}
+#shut{flex:none;width:32px;height:32px;padding:0;border:0;background:none;font-size:26px;line-height:1}
+.sn{font-weight:500;opacity:.6}body:has(#pr:not(:checked)) .sn{display:none}
+.row p{scroll-margin-top:110px}.row p:target{outline:2px solid #c8a502;outline-offset:6px}
+.old,.new,.sec>div,.sec h2{padding-left:78px}
+@media(min-width:701px){.bar>div{padding-left:78px}}
+@media(max-width:1300px){.bar span{display:none}}
+@media(max-width:700px){:root{--top:66px}.old,.new,.sec>div,.sec h2{padding-left:64px}.ln{font-size:10.5px}.bar{grid-template-columns:1fr 1fr}.bar>div{display:block;line-height:1.5}.bar label{font-size:12px}}
 </style>
 </head>
 <body>
-<div id="news">Official announcement: <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer">Anthropic, “Updating Claude’s constitution”</a></div>
+<div id="news"><p>This is an independent initiative by <a href="https://planetarycouncil.org" target="_blank" rel="noopener noreferrer">Planetary Council</a>, trying to understand what changed. It is not affiliated with Anthropic. Official announcements: <a href="https://www.anthropic.com/news/claude-new-constitution" target="_blank" rel="noopener noreferrer">January 2026</a> and <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer">December 2026</a>.</p><button id="shut" aria-label="Close this notice">×</button></div>
+<script>try{if(localStorage.getItem('news')==='shut')document.getElementById('news').hidden=true}catch{}</script>
 <aside>
 <h1>Claude’s Constitution, side by side</h1>
-<p>December runs in order. January passages are rearranged. Select a line number to read the original.</p>
+<p>By <a href="https://planetarycouncil.org" target="_blank" rel="noopener noreferrer">Planetary Council</a>, independent of Anthropic.<br>Official: <a href="https://www.anthropic.com/news/claude-new-constitution" target="_blank" rel="noopener noreferrer">January</a> · <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer">December</a></p>
+<p>December runs in order. January passages are rearranged. Numbers such as 74(A) follow our <a href="https://github.com/anthropics/claude-constitution/pull/17" target="_blank" rel="noopener noreferrer">pull request #17</a>. Select one to read the original.</p>
 <p><del>January</del> and <ins>December</ins> highlights show word differences in closely aligned sentences and corresponding hard constraints. Plain text may also be unpaired. A dotted underline marks a sentence cited by a key change.</p>
-<p>“Key changes only” includes surrounding rules and supporting passages. <a href="#method">How matching works</a></p>
+<p>“Announced by Anthropic” shows only changes Anthropic names in its announcement or changelog, with the passages around them. <a href="#method">How matching works</a></p>
 <div id="find" hidden style="display:none">
-<label for="query">Find a passage</label><input type="search" id="query" placeholder="Theme, phrase or line">
+<label for="query">Find a passage</label><input type="search" id="query" placeholder="Theme, phrase or 74(A)">
 <select id="kind" aria-label="Relationship"><option value="">All passages</option><option>retained</option><option>expanded</option><option>narrowed</option><option>reframed</option><option>related</option><option>unmatched</option><option value="linked">December with links</option></select>
 <output id="total"></output><div id="hits"></div></div>
 <nav><a class="l1" href="#human">How we got here</a><a class="l1" href="#made">How we made this</a><a class="l1" href="#map">Section map</a></nav>
 <details open><summary>December sections</summary><nav id="secs">{{NAV}}</nav></details>
-<details><summary>Key changes ({{NKEY}})</summary><nav id="keys">{{KEYNAV}}</nav></details>
+<details><summary>Changes Anthropic announced ({{NKEY}})</summary><nav class="keys_">{{KEYNAV}}</nav></details>
+<details><summary>Changes it did not name ({{NOWN}})</summary><nav class="keys_">{{OWNNAV}}</nav></details>
 </aside>
 <main>
 <section id="human"><div>
@@ -138,7 +148,7 @@ dialog header select{flex:1;width:100%}
 <li><b>Regular diff.</b> Possible, but not useful. December was reorganised and rewritten, so comparing words paired unrelated paragraphs and missed ones that say the same thing differently.</li>
 <li><b>Semantic matching.</b> ChatGPT Astra went through all 660 passages and matched them by meaning.</li>
 <li><b>Fact check.</b> Claude then checked all 411 January passages. We planted 32 intentional mistakes to test it, and it caught the vast majority: 30. The check led to nine corrections.</li>
-<li><b>Pull request.</b> We <a href="https://github.com/anthropics/claude-constitution/pull/17" target="_blank" rel="noopener noreferrer">opened a pull request</a> to Anthropic that numbers every paragraph of both versions, so anyone can cite an exact passage. We also <a href="https://github.com/anthropics/claude-constitution/issues/16" target="_blank" rel="noopener noreferrer">opened an issue</a>: killing any fraction of humanity must be a hard no.</li>
+<li><b>Pull request.</b> We <a href="https://github.com/anthropics/claude-constitution/pull/17" target="_blank" rel="noopener noreferrer">opened a pull request</a> to Anthropic that numbers every paragraph of both versions, so anyone can cite an exact passage, such as December <a href="#{{EXAMPLE}}">74(A)</a>. This page uses those numbers. We also <a href="https://github.com/anthropics/claude-constitution/issues/16" target="_blank" rel="noopener noreferrer">opened an issue</a>: killing any fraction of humanity must be a hard no.</li>
 </ol>
 <p>Why bother? This is one of the most essential pieces of civilisational infrastructure.</p>
 <p>The matches are AI judgments, and some may be wrong. Every one is listed in the <a href="https://github.com/PlanetaryCouncil/claude-constitution/blob/main/tools/january.tsv" target="_blank" rel="noopener noreferrer">matching data</a>, so you can check and challenge them. <a href="#method">How matching works</a></p>
@@ -146,13 +156,13 @@ dialog header select{flex:1;width:100%}
 <section id="count">{{COUNTS}}</section>
 <section id="map"><h2>Section map</h2>
 <div id="method">
-<p>Every body passage has a short theme. ChatGPT read the text, assigned the themes and chose the matches. These are editorial judgments. Select <b>Compare</b> to isolate any pair or explore a split. The line numbers open the original sources.</p>
+<p>Every body passage has a short theme. ChatGPT read the text, assigned the themes and chose the matches. These are editorial judgments. Select <b>Compare</b> to isolate any pair or explore a split. The numbers open the original files, which stay unnumbered until Anthropic accepts the pull request. Untick “PR #17 numbers” to see line numbers instead. To send someone a passage, add its number to the address: <a href="#{{EXAMPLE}}">#{{EXAMPLE}}</a>. The numbered changes were picked by AI. Whether Anthropic named each one was checked against its announcement and changelog.</p>
 <p><b>Retained</b> means the central point survives. <b>Expanded</b> and <b>narrowed</b> describe scope or detail. <b>Reframed</b> signals a change of emphasis, rationale or formulation. <b>Related</b> means the passages address a common topic without establishing equivalence. <b>Unmatched</b> means no sufficiently specific parallel was identified.</p>
 <p>Labels apply to January’s primary comparison. “See also” links follow secondary connections in both directions. The map counts only primary placements, including related topics. About {{MATCHED}} of January’s body words are in these placements. This percentage measures coverage of the map, not retention of meaning.</p>
 <p>Only the red and green word highlights use similarity. Within a row, ordered sentence pairs need a word similarity score of 0.62, except for the seven explicitly paired hard constraints. Related-only comparisons receive no automatic redline. A wording change alone cannot establish authorial intent or actual model behaviour.</p></div>
 <p>Selected new December headings that also draw on earlier material: {{NEWLIST}}</p>
 <table><thead><tr><th>January headline</th><th class="n">words</th><th>December pairings (% of January section)</th><th>position</th></tr></thead><tbody>{{MAP}}</tbody></table></section>
-<div class="bar"><div>January 2026 <span>{{W1}} words</span></div><div><div>December 2026 <span>{{W2}} words</span></div><label><input type="checkbox" id="only">Key changes only</label></div></div>
+<div class="bar"><div><div>January 2026 <span>{{W1}} words</span></div><label title="Paragraph and section numbers from our pull request to Anthropic. Untick for line numbers in Anthropic’s files."><input type="checkbox" id="pr" checked>PR #17 numbers</label></div><div><div>December 2026 <span>{{W2}} words</span></div><label title="Show only changes Anthropic names in its announcement or changelog"><input type="checkbox" id="only">Announced by Anthropic</label></div></div>
 <div id="diff">{{BODY}}</div>
 </main>
 <dialog id="focus" aria-label="Compare passages"><header><select id="pick" aria-label="Choose a linked passage"></select><button id="closePair">Close</button></header><div id="pair"></div></dialog>
@@ -167,16 +177,17 @@ dialog header select{flex:1;width:100%}
   // The remark follows the passage text, inside .rest when it belongs to the first passage.
   const remarkOf=el=>{let n=el.nextElementSibling.nextElementSibling;if(n?.matches('.rest'))n=n.firstElementChild;return n?.matches('.remark')?n:null};
   const index=[...document.querySelectorAll('.status')].map(el=>{
-    const id=el.id.slice(1), name=(id[0]==='a'?'Jan ':'Dec ')+id.slice(1)+' · '+el.querySelector('strong').textContent;
-    const line=get(id), note=remarkOf(el), text=(name+' '+(note?.textContent||'')+' '+el.nextElementSibling.textContent).toLowerCase();
-    return {id,name,el,line,text,note};
+    const id=el.id.slice(1), line=get(id), note=remarkOf(el), theme=el.querySelector('strong').textContent;
+    const text=(theme+' '+(note?.textContent||'')+' '+el.nextElementSibling.textContent).toLowerCase();
+    return {id,el,line,text,note,get num(){return line.textContent},get cite(){return (id[0]==='a'?'Jan ':'Dec ')+line.textContent},get name(){return this.cite+' · '+theme}};
   });
   const lookup=new Map(index.map(x=>[x.id,x]));
+  const hasNum=(n,q)=>n===q||n.startsWith(q+'(');
   function search(){
     hits.replaceChildren();
-    const q=query.value.trim().toLowerCase();
+    const q=query.value.trim().toLowerCase(),isNum=/^\d+(\([a-z]\)(\(\d+\))?)?$/.test(q);
     const result=index.filter(x=>(!kind.value||x.el.dataset.kind===kind.value)&&
-      (/^\d+$/.test(q)?x.id.slice(1)===q:x.text.includes(q)));
+      (isNum?hasNum(x.num.toLowerCase(),q):x.text.includes(q)));
     get('total').textContent=result.length+' passages';
     if(!q&&!kind.value)return;
     for(const x of result){
@@ -189,7 +200,7 @@ dialog header select{flex:1;width:100%}
     const both=[base,lookup.get(pick.value)].sort((a,b)=>a.id.localeCompare(b.id));
     for(const x of both){
       const col=document.createElement('article'),src=x.line.cloneNode(true);
-      src.removeAttribute('id');src.className='';src.textContent=x.name.split(' · ')[0]+' ↗';
+      src.removeAttribute('id');src.className='';src.textContent=x.cite+' ↗';
       const title=document.createElement('h3');title.textContent=x.el.querySelector('strong').textContent;
       const body=document.createElement('p');
       for(const node of [...x.el.nextElementSibling.childNodes].slice(1))body.append(node.cloneNode(true));
@@ -217,10 +228,18 @@ dialog header select{flex:1;width:100%}
     };
     base.el.append(btn);
   }
+  // Swap every citation between pull request #17 numbers and line numbers.
+  const pr=get('pr');let shown=true;
+  const renumber=()=>{if(pr.checked===shown)return;shown=pr.checked;
+    for(const e of document.querySelectorAll('[data-alt]'))[e.textContent,e.dataset.alt]=[e.dataset.alt,e.textContent];
+    search()};
+  pr.addEventListener('change',renumber);renumber();
+  get('shut').onclick=()=>{get('news').hidden=true;try{localStorage.setItem('news','shut')}catch{}};
   get('closePair').onclick=()=>focusBox.close();
   const links=new Map([...document.querySelectorAll('#secs a')].map(a=>[a.hash.slice(1),a]));
-  document.getElementById('secs').addEventListener('click',e=>{if(e.target.closest('a')){only.checked=false;set()}});
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#m"],a.away,#human a[href^="#"],a[href="#human"],a[href="#made"]');if(a){only.checked=false;set()}});
+  // A link to something the filter hides turns the filter off first.
+  const reveal=h=>{const t=h.length>1&&get(decodeURIComponent(h.slice(1)));if(t&&only.checked&&!t.getClientRects().length){only.checked=false;set()}};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)reveal(a.hash)});
   const secs=[...document.querySelectorAll('.sec')];let on,wait;
   const side=document.querySelector('aside');
   const keep=a=>{const box=a.closest('nav').scrollHeight>a.closest('nav').clientHeight+1?a.closest('nav'):side,r=a.getBoundingClientRect(),b=box.getBoundingClientRect();
