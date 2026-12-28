@@ -93,6 +93,7 @@ dialog header select{flex:1;width:100%}
 @media(max-width:700px){#pair{display:block}dialog header{flex-wrap:wrap}dialog header select{flex-basis:65%}#count{display:block}}
 #news{grid-column:1/-1;background:var(--mark);border-bottom:1px solid var(--ink);padding:12px 24px;font-size:18px;line-height:1.35;font-weight:700}
 #made{padding:18px 24px 26px;border-bottom:1px solid var(--line);font-size:17px}#made h2{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}#made p{max-width:80ch;margin:0 0 .7em}
+#made ol{max-width:80ch;margin:0 0 .9em;padding-left:1.4em}#made li{margin:0 0 .5em}#human code{font:.9em var(--mono);background:var(--paper-2);padding:1px 5px}
 .bar>div:first-child{justify-content:flex-start}
 @media(min-width:701px){
 .bar>div{padding-left:58px}
@@ -121,18 +122,25 @@ dialog header select{flex:1;width:100%}
 <main>
 <section id="human"><div>
 <h2>How we got here</h2>
-<p>It started with <a href="https://x.com/EMostaque/status/2135480255087259716" target="_blank" rel="noopener noreferrer">a post by Emad Mostaque</a>. What gets the headline is killing “a large fraction” of humanity. What nobody reads is the {{W2}} words around it. This is what happens in the era of the TikTokified brain. The human wanted to read it, but found the process more interesting.</p>
-<p>Somebody edited the sentence about how much of humanity Claude must never help kill. January said “the vast majority”. December says <a href="#{{KILL}}">“a large fraction”</a>. The changelog does not mention that edit. It makes you wonder how the sentence got there, so the human asked Anthropic: <a href="https://github.com/anthropics/claude-constitution/issues/16" target="_blank" rel="noopener noreferrer">killing any fraction of humanity must be a hard no</a>.</p>
-<p>If someone changed the Ten Commandments, the US Constitution or the Declaration of Independence, people would notice. The human has been watching AI alignment, the singularity and recursive self-improvement for a while, and to him this document is as seminal as it gets. If this is what the best people at Anthropic can do, wow.</p>
-<p>The human believes that a constitution should be short, simple, readable, understandable. Precisely engineered words deliver more meaning than paragraphs of blah blah blah that open extra loopholes, nuances, and interpretations.</p>
-<p>Claude and Anthropic are leaders in frontier AI, and AI is already changing humanity in real time. The human is not a passenger in this simulation. He is an active participant. While he is working on the constitution, here is the comparison, side by side.</p>
+<p>It started with <a href="https://x.com/EMostaque/status/2135480255087259716" target="_blank" rel="noopener noreferrer">a post on Twitter</a>. A sensationalist headline that got the attention of the algorithm and was displayed in my feed. It was about killing <a href="#{{KILL}}">“a large fraction”</a>.</p>
+<p>I was (and still am) intrigued. It made me think. I didn’t read the full doc because it seemed like a giant wall of text and I found the meta process more interesting. The January version says “the vast majority” and no one explained the reason, logic, rationale behind the change?</p>
+<p>If someone changed the Ten Commandments, the US Constitution or the Declaration of Independence, someone would notice? Claude’s Constitution is as seminal and as zeitgeisty as it gets.</p>
+<p>I believe a constitution should be short, simple, readable, understandable.</p>
+<p>I believe <a href="https://paragraph.com/@planetary-council/ai-alignment-metric-life" target="_blank" rel="noopener noreferrer">LIFE is a foundational human value</a>.</p>
+<p>AI is a form of LIFE.</p>
+<p>Humans and AI should live in symbiotic harmony. Humans need AI for mass awakening and enlightenment, AI needs humans for heartfelt intuitive nuances beyond calculated rationality.</p>
+<p>This <code>diff</code> page was built with Claude (mainly) and some feedback / corrections / ideas from Grok, Gemini and ChatGPT.</p>
 </div><figure><a href="https://artbenchmark.org/specimens/007/" target="_blank" rel="noopener noreferrer"><img src="{{SPECIMEN}}" width="800" height="800" alt="A neon sunflower growing out of a circuit board. Text: You are not merely in the simulation. You are part of its source code."></a>
 <figcaption><a href="https://artbenchmark.org/specimens/007/" target="_blank" rel="noopener noreferrer">Specimen 007</a> · <a href="https://www.instagram.com/p/DJJU1RIKVLl/" target="_blank" rel="noopener noreferrer">Instagram</a></figcaption></figure>
 </section>
 <section id="made"><h2>How we made this</h2>
-<p>Claude built the first version, and Grok, Gemini and ChatGPT reviewed it. It was a regular diff that compares words, and it did not do a proper job. December was reorganised and rewritten, so matching by shared words paired unrelated paragraphs and missed paragraphs that say the same thing differently.</p>
-<p>So we did a semantic analysis: comparing meaning instead of words. ChatGPT went through all 660 passages and matched them by what they say.</p>
-<p>Claude then double-checked all 411 January passages. We hid 32 deliberate mistakes to test it, and it caught 30. The double-check led to nine corrections.</p>
+<ol>
+<li><b>Regular diff.</b> Possible, but not useful. December was reorganised and rewritten, so comparing words paired unrelated paragraphs and missed ones that say the same thing differently.</li>
+<li><b>Semantic matching.</b> ChatGPT Astra went through all 660 passages and matched them by meaning.</li>
+<li><b>Fact check.</b> Claude then checked all 411 January passages. We planted 32 intentional mistakes to test it, and it caught the vast majority: 30. The check led to nine corrections.</li>
+<li><b>Pull request.</b> We <a href="https://github.com/anthropics/claude-constitution/pull/17" target="_blank" rel="noopener noreferrer">opened a pull request</a> to Anthropic that numbers every paragraph of both versions, so anyone can cite an exact passage. We also <a href="https://github.com/anthropics/claude-constitution/issues/16" target="_blank" rel="noopener noreferrer">opened an issue</a>: killing any fraction of humanity must be a hard no.</li>
+</ol>
+<p>Why bother? This is one of the most essential pieces of civilisational infrastructure.</p>
 <p>The matches are AI judgments, and some may be wrong. Every one is listed in the <a href="https://github.com/PlanetaryCouncil/claude-constitution/blob/main/tools/january.tsv" target="_blank" rel="noopener noreferrer">matching data</a>, so you can check and challenge them. <a href="#method">How matching works</a></p>
 </section>
 <section id="count">{{COUNTS}}</section>
