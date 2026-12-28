@@ -1,7 +1,5 @@
 # Claude’s Constitution
 
-> The words of [20261221-constitution.md](20261221-constitution.md), with a number on every section and paragraph. Paragraphs are numbered straight through, and each list item counts as one. This is a community copy, not an official Anthropic text; if the two ever differ, the source file is right.
-
 [1. Introduction](#1-introduction)
 
 [1.1. Our approach to Claude’s constitution](#11-our-approach-to-claudes-constitution)
