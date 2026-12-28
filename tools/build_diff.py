@@ -9,12 +9,14 @@ wherever it moved to; sentences are then compared inside each row. Every paragra
 of both files appears exactly once.
 Every quotation in KEY is checked against the source; a mismatch stops the build.
 """
-import collections, difflib, hashlib, html, math, pathlib, re
+import collections, difflib, html, math, pathlib, re
+
+from sentences import split
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 F1, F2 = "20260120-constitution.md", "20261221-constitution.md"
 BLOB = "https://github.com/anthropics/claude-constitution/blob/main/"
-PARA, SENT = .24, .36   # similarity needed to align paragraphs / call a sentence "reworded"
+PARA, SENT, FAR = .24, .36, .65   # similarity needed to align paragraphs / call a sentence "reworded" / the same from another row
 
 # title, label, v1 sentences, v2 sentences, mentioned in CHANGELOG.md?
 KEY = [
@@ -109,12 +111,8 @@ def load(name):
             if started > 1: heads.append((len(m[1]), m[2].strip(), n))
             continue
         if started < 2 or not l.strip(): continue
-        body, cuts = l.strip(), [0]
-        for b in re.finditer(r"[.!?:][”\"’)*\]]*\s+(?=[“\"‘(\[*]*[A-Z])", body):
-            chunk = plain(body[cuts[-1]:b.end()])
-            if len(chunk.split()) > 4: cuts.append(b.end())   # keep short lead-ins attached
-        parts = [body[a:b].strip() for a, b in zip(cuts, cuts[1:] + [len(body)])]
-        assert " ".join(parts).split() == body.split(), n      # nothing lost
+        head, parts = split(l)
+        parts[0] = head + parts[0]
         sents += [S(n, n, len(heads) - 1, p) for p in parts if p]
     return raw, heads, sents
 
@@ -220,34 +218,51 @@ def marks(a, b):
             if s: r += esc(s) if o[0] == "=" or not s.strip() else f"<mark>{esc(s)}</mark>"
         return r
     return out(ta, 1), out(tb, 3)
-src = lambda f, n: f'<a class="ln" href="{BLOB}{f}?plain=1#L{n}" target="_blank" rel="noopener noreferrer" title="Open line {n} in the source file">{n}</a>'
+src = lambda f, n: f'<a class="ln" id="{"a" if f == F1 else "b"}{n}" href="{BLOB}{f}?plain=1#L{n}" target="_blank" rel="noopener noreferrer" title="Open line {n} in the source file">{n}</a>'
 
 def sentence_sim(a, b):
     wa, wb = bag(a), bag(b)
     t = lambda c: sum(n * (idf[w] + .1) for w, n in c.items())
     return 2 * t(wa & wb) / ((t(wa) + t(wb)) or 1)
 
-tally = collections.Counter()
-def compare(old, new):
-    """Rendered sentences for the two cells of a row."""
-    L, R = [x for i in old for x in PA[i]], list(new)
+# ---- sentences: every one of both files is the same, reworded, or on its own (removed / new)
+rows_ = [(sorted(i for i, k in place.items() if k == j), [x for m in group if group[m] == j for x in PB[m]]) for j in sorted(set(group.values()))]
+twin, kind = {}, {}                    # id(sentence) -> its counterpart; "same" or "mod"
+def pair(a, b):
+    twin.setdefault(id(a), b); twin.setdefault(id(b), a)
+    k = "same" if plain(a.text) == plain(b.text) else "mod"
+    kind.setdefault(id(a), k); kind.setdefault(id(b), k)
+short = lambda x, y: min(len(plain(x.text).split()), len(plain(y.text).split()))
+def match(L, R, least):
+    """One to one, best first."""
     c = sorted(((sentence_sim(a.text, b.text), -i, -j) for i, a in enumerate(L) for j, b in enumerate(R)), reverse=True)
-    l, r = {}, {}
     for s, i, j in c:
-        i, j = -i, -j
-        if s < SENT or i in l or j in r: continue
-        a, b = plain(L[i].text), plain(R[j].text)
-        if min(len(a.split()), len(b.split())) < 5 and s < .6: continue
-        l[i], r[j] = marks(a, b)
-        tally["same" if a == b else "mod"] += 1
-    # a sentence split or merged in the rewrite may resemble one already paired
-    for s, i, j in c:
-        i, j = -i, -j
+        a, b = L[-i], R[-j]
+        if s < least: break
+        if id(a) in twin or id(b) in twin or short(a, b) < 4 or (short(a, b) < 5 and s < .6): continue
+        pair(a, b)
+    return c
+# identical sentences first, wherever they are; then inside each row; then anything still very close elsewhere
+for a in A:
+    same = [b for b in B if id(b) not in twin and plain(a.text) == plain(b.text)]
+    if same and short(a, a) >= 4: pair(a, same[0])
+for old, new in rows_:
+    L = [x for i in old for x in PA[i]]
+    for s, i, j in match(L, new, SENT):      # a sentence split or merged may resemble one already paired
         if s < .5: break
-        a, b = marks(plain(L[i].text), plain(R[j].text))
-        l.setdefault(i, a); r.setdefault(j, b)
-    f = lambda xs, d, tag: [d.get(k) or f"<{tag}>{esc(plain(x.text))}</{tag}>" for k, x in enumerate(xs)]
-    return list(zip(L, f(L, l, "del"))), list(zip(R, f(R, r, "ins")))
+        if (id(L[-i]) in twin) != (id(new[-j]) in twin) and short(L[-i], new[-j]) >= 5: pair(L[-i], new[-j])
+match([a for a in A if id(a) not in twin], [b for b in B if id(b) not in twin], FAR)
+countA, countB = (collections.Counter(kind.get(id(x), "own") for x in xs) for xs in (A, B))
+
+home = {id(x): r for r, (old, new) in enumerate(rows_) for x in [y for i in old for y in PA[i]] + new}
+def show(x, side):
+    """One sentence, marked up; if its counterpart is in another row, a link to it."""
+    y = twin.get(id(x))
+    if y is None: return ("<del>%s</del>" if side == "a" else "<ins>%s</ins>") % esc(plain(x.text))
+    t = marks(plain(x.text), plain(y.text))[0] if side == "a" else marks(plain(y.text), plain(x.text))[1]
+    if home.get(id(x)) != home.get(id(y)) or id(x) not in home:
+        t += f' <a class="away" href="#{"b" if side == "a" else "a"}{y.line}">{"now at" if side == "a" else "was at"} {y.line}</a>'
+    return t
 
 def cell(items, f, heads=None):
     out, last = "", None
@@ -279,7 +294,7 @@ for j, p in enumerate(PB):
         body += f'<div class="sec l{lvl}" id="s{sec + 1}"><div>{"matched with: " + esc(" · ".join(big)) if big else "no January counterpart"}</div><h2>{esc(name)}</h2></div>'
         nav += f'<a class="l{lvl}" href="#s{sec + 1}">{esc(name)}</a>'
     old = sorted(i for i, k in place.items() if k == j)
-    l, r = compare(old, p)
+    l, r = [(x, show(x, "a")) for i in old for x in PA[i]], [(x, show(x, "b")) for x in p]
     seen += old
     k = ("b", j)
     body += f'<div class="row{" key" if keys[k] else ""}">{tags(k)}<div class="old{"" if l else " none"}">{cell(l, F1, H1)}</div><div class="new">{cell(r, F2)}</div></div>'
@@ -287,7 +302,7 @@ for j, p in enumerate(PB):
     for i in after[j]:
         seen.append(i)
         k = ("a", i)
-        c = cell([(x, f"<del>{esc(plain(x.text))}</del>") for x in PA[i]], F1, None if i - 1 in seen[-2:-1] and not keys[k] else H1)
+        c = cell([(x, show(x, "a")) for x in PA[i]], F1, None if i - 1 in seen[-2:-1] and not keys[k] else H1)
         body += f'<div class="row cut{" key" if keys[k] else ""}">{tags(k)}<div class="old">{c}</div><div class="new none"></div></div>'
 assert sorted(seen) == list(range(len(PA)))
 
@@ -329,13 +344,24 @@ newsecs = [k for k in sizeB if H2[k][1] in NEW]
 print("matched", matched, "of", grand, f"{matched / grand:.0%}", "| mostly new:", [(H2[k][1], sizeB[k], round(fresh[k] / sizeB[k], 2)) for k in sizeB])
 newlist = " · ".join(f'<a href="#s{k + 1}">{esc(H2[k][1])}</a> <small>{sizeB[k]:,} words</small>' for k in newsecs)
 
+# ---- the count at the top
+def bar(name, c, own, cls):
+    t = sum(c.values())
+    parts = [("same", "word for word the same", c["same"]), ("mod", "reworded", c["mod"]), (cls, own, c["own"])]
+    return (f'<div class="cbar"><div class="chead"><b>{name}</b> {t:,} sentences</div><div class="strip" aria-hidden="true">'
+        + "".join(f'<i class="{k}" style="flex:{n} 0 0"></i>' for k, _, n in parts) + "</div><ul>"
+        + "".join(f'<li><i class="{k}"></i><b>{n:,}</b> {w} <small>{100 * n / t:.0f}%</small></li>' for k, w, n in parts) + "</ul></div>")
+counts = bar("December", countB, "new", "new_") + bar("January", countA, "removed", "gone_")
+near = sum(1 for old, new in rows_ if old for x in new if id(x) not in twin)
+counts += f'<p>“New” means new wording, not always a new idea: {near} of the {countB["own"]} new sentences sit beside a January passage on the same subject. The same and reworded counts can differ between the two versions because some sentences were split or merged.</p>'
+
 keynav = "".join(f'<a href="#c{n:02}"><b>{n}</b>{esc(k[0])}</a>' for n, k in enumerate(KEY, 1))
 page = pathlib.Path(__file__).with_name("diff_template.html").read_text(encoding="utf8")
-for k, v in dict(BODY=body, NAV=nav, MAP=rows, NEWLIST=newlist, MATCHED=f"{100 * matched / grand:.0f}%", KEYNAV=keynav, W1=f"{len(raw1.split()):,}", W2=f"{len(raw2.split()):,}").items():
+for k, v in dict(BODY=body, NAV=nav, MAP=rows, NEWLIST=newlist, MATCHED=f"{100 * matched / grand:.0f}%", KEYNAV=keynav, COUNTS=counts, W1=f"{len(raw1.split()):,}", W2=f"{len(raw2.split()):,}").items():
     page = page.replace("{{" + k + "}}", v)
 assert "{{" not in page
 (ROOT / "diff.html").write_text(page, encoding="utf8")
-print(len(PA), "January paragraphs,", len(place), "aligned;", len(PB), "December,", len(set(place.values())), "rows matched;", dict(tally), len(page))
+print(len(PA), "January paragraphs,", len(place), "aligned;", len(PB), "December,", len(set(place.values())), "rows matched;", dict(countA), dict(countB), len(page))
 if __import__("sys").argv[1:] == ["-v"]:
     for i, j in sorted(place.items(), key=lambda x: P[x[0]][x[1]]):
         print(f"{P[i][j]:.2f} | {plain(PA[i][0].text)[:90]} | {plain(PB[j][0].text)[:90]}")
