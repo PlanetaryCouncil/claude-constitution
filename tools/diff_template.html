@@ -132,6 +132,7 @@ dialog header select{flex:1;width:100%}
 <section id="made"><h2>How we made this</h2>
 <p>Claude built the first version, and Grok, Gemini and ChatGPT reviewed it. It was a regular diff that compares words, and it did not do a proper job. December was reorganised and rewritten, so matching by shared words paired unrelated paragraphs and missed paragraphs that say the same thing differently.</p>
 <p>So we did a semantic analysis: comparing meaning instead of words. ChatGPT went through all 660 passages and matched them by what they say.</p>
+<p>Claude then double-checked all 411 January passages. We hid 32 deliberate mistakes to test it, and it caught 30. The double-check led to nine corrections.</p>
 <p>The matches are AI judgments, and some may be wrong. Every one is listed in the <a href="https://github.com/PlanetaryCouncil/claude-constitution/blob/main/tools/january.tsv" target="_blank" rel="noopener noreferrer">matching data</a>, so you can check and challenge them. <a href="#method">How matching works</a></p>
 </section>
 <section id="count">{{COUNTS}}</section>
