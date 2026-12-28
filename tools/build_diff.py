@@ -349,13 +349,13 @@ whole = lambda p: plain(" ".join(x.text for x in p))
 textA, textB = {whole(p) for p in PA}, {whole(p) for p in PB}
 parA = collections.Counter("same" if whole(p) in textB else "mod" if i in place else "own" for i, p in enumerate(PA))
 parB = collections.Counter("same" if whole(p) in textA else "mod" if group[j] in place.values() else "own" for j, p in enumerate(PB))
-def bar(name, c, own, cls):
+def bar(name, f, c, own, cls):
     t = sum(c.values())
     parts = [("same", "word for word the same", c["same"]), ("mod", "rewritten", c["mod"]), (cls, own, c["own"])]
-    return (f'<div class="cbar"><div class="chead"><b>{name}</b> {t:,} paragraphs</div><div class="strip" aria-hidden="true">'
+    return (f'<div class="cbar"><div class="chead"><h2>{name}</h2> {t:,} paragraphs <a href="{BLOB}{f}" target="_blank" rel="noopener noreferrer">read the original file</a></div><div class="strip" aria-hidden="true">'
         + "".join(f'<i class="{k}" style="flex:{n} 0 0"></i>' for k, _, n in parts if n) + "</div><ul>"
         + "".join(f'<li><i class="{k}"></i><b>{n:,}</b> {w} <small>{100 * n / t:.0f}%</small></li>' for k, w, n in parts) + "</ul></div>")
-counts = bar("December", parB, "new", "new_") + bar("January", parA, "removed", "gone_")
+counts = bar("January 2026", F1, parA, "removed", "gone_") + bar("December 2026", F2, parB, "new", "new_")
 counts += (f'<p>“Rewritten” means the other version has a passage on the same subject, matched partly by hand. The two counts differ because several January paragraphs were often merged into one. Each list item counts as a paragraph.</p>'
     f'<p>By sentence: {countB["same"]} are word for word the same. December has {countB["mod"]} reworded and {countB["own"]} newly written; {countA["own"]} January sentences are gone.</p>')
 print("paragraphs", dict(parA), dict(parB), [whole(p)[:80] for p in PB if whole(p) in textA])
