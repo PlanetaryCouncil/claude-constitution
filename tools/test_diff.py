@@ -21,7 +21,7 @@ def clean(text):
 class DiffTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.page = (ROOT / "diff.html").read_text(encoding="utf-8")
+        cls.page = (ROOT / "index.html").read_text(encoding="utf-8")
         cls.rows = cls.page.split('<div class="row')[1:]
         cls.filtered = "".join(r for r in cls.rows if r.startswith((' key"', ' context"')))
 
@@ -115,7 +115,7 @@ class DiffTests(unittest.TestCase):
                 copyfile(path, tmp / path.relative_to(ROOT))
             cmd = [sys.executable, 'tools/build_diff.py']
             subprocess.run(cmd, cwd=tmp, check=True, stdout=subprocess.DEVNULL)
-            self.assertEqual((tmp / "diff.html").read_text(encoding="utf-8"), self.page)
+            self.assertEqual((tmp / "index.html").read_text(encoding="utf-8"), self.page)
             with (tmp / '20261221-constitution.md').open('a') as f:
                 f.write('changed')
             result = subprocess.run(cmd, cwd=tmp, capture_output=True)

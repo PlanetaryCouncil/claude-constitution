@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build diff.html: January 2026 constitution (v1) against December 2026 (v2).
+"""Build index.html: January 2026 constitution (v1) against December 2026 (v2).
 
 Usage: python3 tools/build_diff.py        (standard library only)
 
@@ -396,5 +396,5 @@ page = pathlib.Path(__file__).with_name("diff_template.html").read_text(encoding
 for k, v in dict(BODY=body, NAV=nav, MAP=rows, NEWLIST=newlist, MATCHED=f"{100 * matched / grand:.0f}%", KEYNAV=keynav, COUNTS=counts, SPECIMEN="data:image/jpeg;base64," + base64.b64encode(pathlib.Path(__file__).with_name("specimen-007.jpg").read_bytes()).decode(), KILL="c%02d" % next(n for n, k in enumerate(KEY, 1) if "mass killing" in k[0]), W1=f"{len(T1.split()):,}", W2=f"{len(T2.split()):,}", NKEY=str(len(KEY))).items():
     page = page.replace("{{" + k + "}}", v)
 assert "{{" not in page
-(ROOT / "diff.html").write_text(page, encoding="utf8")
+(ROOT / "index.html").write_text(page, encoding="utf8")
 print(len(PA), len(PB), len(place), len(set(place.values())), tally, no_prev)
