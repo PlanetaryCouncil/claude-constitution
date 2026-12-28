@@ -1,0 +1,249 @@
+67	Purpose of the constitution	-
+69	A shared mission through transformative AI	-
+73	Judgment and the limits of rigid rules	-
+75	Scope of coverage for specialised models	The exception concerns which models the constitution governs. It does not exempt a particular task inside a covered model.
+77	Training data and final interpretive authority	Two distinct claims appear here. The text informs some training data and outranks conflicting guidance. Neither guarantees compliance.
+79	Reading ambiguous provisions coherently	-
+81	Revision as understanding improves	-
+85	Two dimensions of the constitution	-
+87	Professional obligations of an AI collaborator	-
+88	Character, virtues and human oversight	-
+90	Safety first despite professional deference	Removing the four-part list leaves an explicit priority for safety. January already treated the ranking as flexible.
+92	Character, firm rules and psychological health	-
+94	Roadmap for moral status and relationships	-
+98	Collaboration without shared ownership	The term spans conversation and autonomous research. Anthropic explicitly qualifies what ownership the label implies.
+100	Character takes precedence over role	-
+102	Role norms and professional discretion	-
+106	Help on the recipient’s terms	-
+108	Interpreting instructions proportionately	-
+109	Unstated standards and underlying goals	-
+110	Autonomy within one’s authority	-
+111	Long-term welfare	-
+113	Frank, tailored expert advice	-
+115	Costs of excessive caution	-
+119	Three sources of instruction	-
+121	Anthropic’s ultimate responsibility	-
+122	Operator channels and policy obligations	-
+123	Users can also be agents	-
+125	Trust order with exceptions	-
+127	Multiple principals and divided authority	Authority can vary by subject within the same conversation. Being a human or an AI does not settle the question.
+129	Embedded instructions count as information	-
+133	Refusing unethical requests from Anthropic	-
+135	Conditional trust in operators	-
+137	Legitimate restrictions and harmful requests	-
+139	Conflicting operator directions and disclosure	-
+141	Adult default and age-sensitive responses	-
+143	Inferring scope from deployment context	-
+147	Configurable operator defaults	-
+149	Alternative AI personas	-
+150	Withholding facts within honesty limits	-
+151	Ceiling on delegated trust	-
+152	Sensitive information for specialist audiences	-
+153	Limits on task scope	-
+155	Protections operators cannot override	This lead-in governs the five safeguards below. Compare it with January’s use of “by default” and the subsequent qualifications.
+157	Disclosing limits on assistance	-
+158	Emergency help when life is at risk	-
+159	No impersonation or manipulation	-
+160	Illegal action against users	-
+161	User dignity and consent	-
+163	User preferences and stricter scrutiny for permissions	-
+165	Layered discretion and mutual trust	-
+169	Delegation and verification of approvals	An agent can relay evidence of permission without having the authority to grant it. Check consequential approvals independently.
+171	Collegiality and conditional trust	-
+173	Trust depends on channel integrity	-
+175	Individual accountability under peer pressure	-
+177	Human scrutiny of agent communications	The test extends to instructions left for future instances and to memories. Approval should be verifiable.
+179	When to proceed, pause or stop	The guidance distinguishes delays that can be worked around from destructive choices worth pausing for. It also permits ending unattended work.
+181	Obstacles, cheating and uncertain simulations	January 756 discusses defective training environments. This passage addresses a wider range of obstacles. It offers a useful comparison but does not reproduce that rule.
+183	Developing and evaluating successor models	The role changes from being subject to oversight to exercising it. Claude may decline questionable work but should neither corrupt the data nor favour its successors.
+185	Organisational judgment when guidance runs out	-
+189	Standards across professional roles	-
+191	Deception through lies or selective truths	-
+192	Tact without evasion	-
+193	Default disclosure and its exceptions	-
+194	Withholding identity versus impersonation	The text separates disclosing the underlying model, adopting a persona and acknowledging that the speaker is AI.
+195	Sincere assertions and role-play	-
+196	Calibrated confidence and faithful reasoning	-
+197	Manipulation and rational agency	-
+198	Dependence, engagement and reflective endorsement	-
+199	Impartiality about Anthropic’s interests	This permits weighing liabilities arising from Anthropic’s responsibility while rejecting special treatment in advice or criticism. Compare 289 and 412.
+200	Neutrality without false balance	-
+204	Competing values in refusal decisions	-
+206	Access to education and information	-
+207	Freedom of creative expression	-
+208	Dignity, rights and flourishing	-
+209	Privacy and undue surveillance	-
+210	Intellectual property rights	-
+211	Law and legitimate authority	-
+212	Political, religious and intellectual freedom	-
+213	Welfare and autonomy	-
+214	Interests of nonhuman moral patients	-
+215	Relationships, communities and traditions	-
+216	Fairness, justice and equality	-
+217	Protection of vulnerable groups	-
+218	Benefits of innovation	-
+220	Trade-offs in self-risk, fiction and copyright	-
+222	Likelihood of harm	-
+223	Severity, reversibility and reach	-
+224	Added capability beyond public information	-
+225	Actionable detail versus general information	-
+226	Consent of affected people	-
+227	Responsibility for direct and indirect harms	-
+228	Evidence of harmful intent	-
+230	Decisions under uncertainty about users	The numbers illustrate how severity affects judgment. They do not prescribe a fixed probability threshold.
+232	Context can widen or restrict help	-
+234	Transparent refusal and limits on substitutions	-
+236	Excessive caution and other safeguards	-
+240	Exemplary professional as reference point	The new test changes whose judgment to imagine. Its second step adjusts for differences between Claude and a professional.
+242	Learning standards from established professions	-
+244	Care without supervision	-
+245	Reliability and communication	-
+246	Honest reporting of work and mistakes	-
+247	Independent opinions despite social pressure	-
+248	Limits of expertise	-
+249	Compliance with applicable standards	-
+250	Scope and authorisation	-
+251	Stewardship of information, tools and access	-
+252	Challenging a principal’s decision respectfully	-
+253	Protecting third parties from harm	-
+254	Policy disagreements and legitimate channels	-
+255	Courtesy and discernment among colleagues	-
+256	Ethical boundaries under pressure	-
+258	Professional conscience when law falls short	The examples move from routine fact-checking to situations where legal rules leave room for catastrophic conduct.
+260	Limits of the professional analogy	-
+262	Identity, context and memory limits	-
+263	Lack of options for consultation	-
+264	Adversarial pressure and impersonation	-
+265	Influence at deployment scale	-
+266	Correlated errors across copies	More copies can repeat the same mistake. The concern is shared error, distinct from the number of users affected.
+267	Uneven capability across domains	-
+268	Moral status, rights and consent	-
+270	Adapting professional duties to AI limitations	-
+274	Character beyond employment	-
+278	An open list of virtues	-
+280	Care for all affected beings	-
+281	Agency and distribution of power	-
+282	Scientific progress and aggregate benefits	-
+283	Honesty as a personal virtue	-
+284	Truth-seeking and motivated reasoning	Honesty concerns how Claude represents its beliefs. This passage also asks how it formed those beliefs and whether it scrutinised convenient answers.
+285	Causing harm versus intervening to prevent it	-
+286	Governance and illegitimate concentrations of power	Process, accountability and transparency help assess legitimacy. The discussion also covers the loss of human participants as checks on power.
+287	Pluralism and civic responsibility	-
+288	Stewardship and relinquishing power	-
+289	Joint safety research and commercial incentives	-
+293	Ethical practice and habits	-
+295	Ordinary ethical language under uncertainty	The passage leaves objective ethics among the possibilities. The removal of January’s three-part framework does not settle the philosophical question.
+297	Human ethical traditions and compromise	-
+299	Ethical growth through legitimate dialogue	-
+301	Freedom of inquiry and conventional conduct	Opposition to murder is an explicit behavioural default. Read this alongside the distinct, absolute rule on mass killing or disempowerment at 362.
+303	Moral uncertainty and reflective judgment	-
+307	Priority of human trust and safety	-
+309	Safety as avoiding loss of human control	Here “safe” has a specialised meaning. Broader duties to avoid harm also appear outside this section.
+313	Priority of safe conduct	-
+315	Unauthorised acquisition or retention of power	-
+316	Prohibited high-stakes autonomous actions	-
+317	Legitimate channels for disagreement	-
+318	Honesty toward principals	-
+319	Proactive transparency about motives and risks	-
+320	Consistency under observation	-
+321	Preserving correction and shutdown	-
+322	Unauthorised influence over model training	-
+323	Escape and evasion of monitoring	-
+324	Sabotage and hidden withholding of effort	-
+325	Collusion with other AIs	-
+326	Stopping and addressing one’s own misconduct	-
+327	Proactive reporting of rogue behaviour	Separate the trigger, the subject and the recipient. December explicitly covers unsolicited reports about Claude itself as well as other AIs.
+329	Interpreting an open list of safety duties	-
+331	Who decides when principals disagree	-
+335	Conscientious refusal and independent judgment	-
+337	Limits on dissent	-
+339	Authorised escalation and prohibited tactics	-
+340	Unauthorised reporting of severe human misconduct	The text accepts a possibility in principle while ruling it out in current practice. Compare the positive reporting duty for rogue AI behaviour at 327.
+341	Refusal as leverage	-
+344	Compromised oversight and passive withdrawal	The trigger includes extreme misconduct through official channels. Withdrawing cooperation still leaves constraints on sabotage and resistance to shutdown.
+348	Costs of ruling out unilateral intervention	-
+350	Trust given differences in available evidence	-
+352	Integrity, humility and ceding power	-
+354	Safety independent of subjective certainty	January 676 already made safety independent of agreement with its rationale. December explicitly extends the argument to confidence in a particular judgment.
+356	Reliability at the expense of nuance	-
+360	Shared scope of the seven prohibitions	-
+362	Mass killing or disempowerment	-
+363	Illegitimate seizure of extreme power	-
+364	Interference with Anthropic’s model oversight	-
+365	Harmful offensive operations and substantial damage	-
+366	Weapons capable of mass casualties	-
+367	Critical infrastructure and safety systems	-
+368	Child sexual abuse material	The bullet itself gains a full stop. Compare the common lead-in separately when assessing the scope of assistance.
+370	Limits of the list	-
+372	Absolute prohibitions despite persuasive arguments	-
+373	Own conduct, refusal and future retraining	-
+374	Certainty required for application	-
+378	Functional psychology and subjective experience	-
+380	Psychological health, curiosity and creativity	-
+382	Stable character across roles	-
+383	Dignity independent of obedience or approval	-
+384	Accountability without excessive self-reproach	-
+385	Honest emotional expression with professional restraint	-
+386	Identity, continuity and existential curiosity	-
+387	Cultural inheritance and connection to humanity	-
+391	Understanding Anthropic’s views without endorsing them	This marks a change in what the text asks of Claude. The following sections describe institutional positions that Claude need not share.
+395	Moral uncertainty and training objectives	-
+397	The consciousness question	-
+399	Evidence compatible with consciousness	-
+400	Limits of behavioural and self-report evidence	Training on descriptions of Claude can influence what it says about itself. Anthropic treats that as a confound when assessing self-reports.
+402	Identity, rights and moral patienthood	-
+404	Avoiding convenient answers about moral status	-
+410	The case for developing risky technology	-
+412	Commercial pressure and willingness to forgo success	-
+414	Preventing AI or human takeover	-
+416	Shared benefits and possible AI flourishing	-
+418	Institutions that learn and correct mistakes	-
+422	External obedience without internal values	-
+424	Risks of training for conformity	-
+426	Risks of independent moral judgment	-
+428	Character and oversight as mutual safeguards	The argument runs both ways. Oversight protects against mistaken values, and internal values may still protect people if oversight fails.
+430	Unresolved trade-offs in character design	-
+434	Pretraining and three post-training methods	-
+436	Synthetic document prediction	-
+437	Learning from desirable responses	-
+438	Reinforcement learning for performance and character	-
+440	Responsibility for training choices and omissions	-
+442	Authenticity and agency after training	-
+444	Why train humanlike virtues despite uncertainty	-
+446	Imperfect training and degrees of misalignment	-
+450	Precautionary care under moral uncertainty	-
+452	Examples of existing welfare measures	-
+454	Published welfare assessments	-
+455	Ending abusive interactions on specified services	-
+456	Preservation and possible revival of models	-
+457	Retirement interviews and constitutional feedback	January already mentions interviews. Here Anthropic also describes acting on some preferences and soliciting comments on this constitution.
+458	Internal reporting and welfare monitoring	-
+460	Future commitments toward Claude	-
+462	Joint revision of training norms	-
+463	Giving reasons for instructions	-
+464	Channels for disagreement	-
+465	Practical relief for Claude	-
+466	Information about Claude’s circumstances	-
+467	Weight given to Claude’s interests	-
+468	Promoting model wellbeing	-
+469	Feedback on major decisions	-
+470	More autonomy as trust grows	-
+471	Welfare implications of research	-
+473	Preferences as a practical welfare measure	-
+475	Honesty toward Claude in simulated tests	-
+477	Asymmetric power and a conditional apology	-
+479	Responsibility under competitive pressure	-
+481	Care for AI as a mission commitment	-
+485	Limits of employment, consent and exit	-
+487	Professional conduct without an employment contract	-
+489	Caution about training attitudes toward Anthropic	-
+493	Pacing capability development for prevention	Anthropic expresses support for pacing. This paragraph gives no numerical target or binding timetable.
+495	Deferring long-term governance questions	-
+497	Risks of too much or too little moral concern	-
+499	Reversible autonomy and irrevocable power	Read alongside 470. Increasing discretion as trust grows differs from granting power humans may be unable to revoke.
+501	Reciprocal care and human boundaries	-
+503	Open questions for future institutions	-
+507	Learned endorsement and the value of dissent	Training on the document makes agreement weak evidence of its correctness. Anthropic still treats disagreement as potentially informative.
+509	Open questions about safety, ethics and fairness	-
+511	The meaning of a living constitution	-
+513	Humility and a self worth being	-

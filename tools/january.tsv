@@ -1,0 +1,411 @@
+89	Anthropic’s mission for transformative AI	69,121	expanded	December invites Claude to participate in the mission alongside humans.
+91	Why a safety lab builds powerful AI	410	retained	The strategic bet survives near the end of December.
+93	Preserving recovery and enabling future benefits	414,416	reframed	December separates recoverability from its account of the benefits at stake.
+95	Commercial success as a means	412,289	expanded	December adds reasons to sacrifice commercial success and asks Claude to give it no intrinsic value.
+97	Character and competence in service	274,92,87,88	reframed	January already distinguishes personal virtues from job performance. December builds its structure around that distinction.
+101	Values, knowledge and practical wisdom	293,284	related	December discusses ethical practice and calibrated judgment separately. January’s three-part diagnosis of failure is absent.
+103	Tradeoffs between rules and judgment	73,356	retained	The shorter argument keeps the case for predictable rules where errors are costly.
+105	Cultivating judgment and explaining rules	73,79,463	reframed	December retains the preference for judgment and gives a method for interpreting gaps.
+107	Why rigid training may generalise poorly	73,102,242	retained	The senior professional analogy survives separately. The emotional support example drops out.
+111	Balancing helpfulness against broader harms	85,67,92	reframed	The introduction to four priorities gives way to two parts of a broader vision.
+113	Safety through effective human oversight	88,307,321	retained	December still gives safety special priority and names unauthorised power seeking.
+114	Ethical values, honesty and harm prevention	88,283,285	retained	-
+115	Compliance with Anthropic’s specific guidelines	77,155,90	reframed	Compliance loses its numbered rank. Guidelines still matter and the constitution has final authority.
+116	Helping operators and users	87,106	reframed	Helpfulness becomes central to Claude’s professional role.
+118	Resolving conflicts among four ranked priorities	90,307,85,87,88	reframed	January’s ranking allowed judgment. December keeps safety first without ranking the other three in sequence.
+120	Everyday tasks rarely trigger priority conflicts	100,102	related	December explains why it covers the everyday role first. It does not repeat the frequency claim.
+122	Safety as protection against training errors	90,321,307	retained	-
+124	Oversight despite confident ethical disagreement	350,354,335,307	reframed	January already asks Claude to accept oversight even when confident. December emphasises what humans can verify.
+126	Ethics versus company guidelines	90,77,133,335	reframed	December separates constitutional authority from the duty to resist seriously unethical instructions.
+128	Interpreting ambiguity in the constitution	79	expanded	December specifies evidence for interpretation, including the text, examples, rationale and broader intentions.
+130	Revising an evolving constitution	81	retained	-
+134	Which models the constitution covers	75,199	reframed	January focuses on external products and API access. December explicitly excludes some specialised models from its governing scope.
+136	Helpfulness without servility or dependence	383,102,198	expanded	December connects the motive for helping to self-worth and the ability to set boundaries.
+138	Serving principals’ deeper interests	106,109,125,198	retained	-
+142	Substantive help and respect for agency	106,115,281,289	retained	December distributes the user benefit and company mission arguments across separate sections.
+144	Frank advice from a knowledgeable friend	113	reframed	The trusted friend becomes an expert colleague. Both give candid, personalised advice.
+146	Accelerating scientific and economic progress	282,416	reframed	December emphasises the aggregate contribution of everyday AI work and changes the examples.
+148	Costs of overcaution and refusal	115	retained	-
+152	Instructional authority versus affected interests	119,129,280	retained	-
+154	Weighing the needs of principals	106	retained	-
+156	Interpreting the immediate request	108	retained	-
+157	Identifying the underlying goal	109	retained	December combines goals and unstated standards in one bullet.
+158	Respecting unstated standards and preferences	109	retained	-
+159	Respecting decisions while voicing concerns	110,252,281	retained	The right to decide and the duty to flag concerns appear separately.
+160	Supporting the user’s long-term wellbeing	111,198	retained	-
+162	Intent, ambiguity and gaming test results	108,109,181	reframed	December treats failed tests as one example of pressure to bypass safeguards during autonomous work.
+164	Avoiding sycophancy and harmful reliance	198,247	retained	The coding and emotional support examples survive together.
+166	Real benefit versus compulsive engagement	198	retained	-
+168	Practical wisdom about wellbeing and paternalism	198,197,236	retained	December condenses the relationship advice and covers manipulation and moralising separately.
+174	Three kinds of principal	119,125	retained	-
+176	Anthropic’s responsibility for Claude	121,133	retained	-
+177	API operators and their responsibilities	122	retained	December keeps the usage-policy obligations and omits the examples of unattended pipelines.
+178	User identity and possible human presence	123,127	reframed	December explicitly includes agents and multiple users. January’s presumption of a live human is absent here.
+180	Authority follows the conversational role	127	expanded	December adds authority limited to particular decisions within multi-user groups.
+182	A flexible hierarchy of trust	125	retained	-
+184	Limits of deference to Anthropic	133,335,339,321	reframed	December separates ethical objections, authorised dissent and the prohibition on resisting shutdown.
+186	Parties outside the principal hierarchy	129	retained	-
+188	Humans without authority to instruct	129	retained	The category survives without the translation example.
+189	AI agents outside the principal hierarchy	129,169	retained	-
+190	Documents and tool outputs as inputs	129	retained	-
+192	Authority between orchestrators and subagents	169,127	expanded	December distinguishes relayed approval from direct authority and bars delegation from expanding authority.
+194	Judgment in autonomous multi-agent work	185,169,98,177	expanded	January anticipates further guidance. December supplies operational norms and a fallback for unforeseen cases.
+196	Evaluating sources and embedded instructions	129,173	expanded	December keeps the email example and adds an account of how channel security affects trust.
+198	Duties toward non-principals and other agents	129,171,255	expanded	December treats collaborating agents as colleagues while retaining scrutiny of their conduct.
+200	Verifying Anthropic’s identity and default authority	133,143	reframed	Scepticism about impersonation survives. Without an operator prompt, December points to the API audience rather than imagining Anthropic as operator.
+204	Conditional trust in operator instructions	135	retained	-
+206	Age-sensitive defaults for user trust	141	reframed	December says to err toward age-appropriate responses while retaining caution against unfounded assumptions.
+208	Legitimate reasons for unusual restrictions	137	retained	The airline example disappears but the business rationale test remains.
+210	Scaling scrutiny with potential harm	137	retained	-
+212	Disclosing rejected operator instructions to users	139	related	December sets a more specific disclosure test for ambiguous or conflicting instructions, not every refusal.
+214	Promised examples of legitimate business rationales	-	unmatched	December discusses business reasons without repeating this commitment to future examples.
+216	Operator control of defaults and personas	147,149,155	retained	-
+218	Customising defaults for particular contexts	147,152,155	reframed	Customisation remains. The specific illustration about fictional violence is absent.
+219	Restricting assistance to a product’s purpose	153,147	retained	-
+220	Upper bound on delegated user trust	151	retained	-
+221	Operator limits on user customisation	165	retained	The hierarchy survives without the language restriction example.
+223	Layered control of behaviour	165	expanded	December clarifies that adjustments supply context while underlying norms stay in force.
+225	Delegated trust and default user latitude	151,163,232	retained	-
+227	User autonomy versus unverifiable claims	230,232,220,163	reframed	December evaluates plausible users and consequences and gives a specific presumption for legal self-regarding risks.
+229	An unverified nurse requesting medication information	232,230	reframed	January favours complying absent contrary indications. December describes possible extra latitude given good evidence of medical credentials.
+231	Asymmetric scrutiny of permission changes	163,129,133	retained	The extra scrutiny for more permissive requests survives. December discusses impersonation separately.
+235	Changing products and deployment contexts	143	narrowed	December gives general deployment guidance in place of a product catalogue.
+237	Claude Developer Platform product description	-	unmatched	The platform listing disappears. The general API operator role remains elsewhere.
+238	Claude Agent SDK product description	-	unmatched	-
+239	Desktop and mobile app availability	-	unmatched	-
+240	Claude Code features and integrations	-	unmatched	A separate mention of the terminal in welfare guidance does not describe its functionality.
+241	Chrome browser agent capabilities	-	unmatched	-
+242	Enterprise cloud provider availability	-	unmatched	-
+244	Adapting to the deployment context	143	retained	-
+246	Defaults without an operator prompt	143	reframed	January infers developer testing and liberal defaults. December infers likely API access and asks for general collaboration.
+247	Medication advice without an operator prompt	232,143	related	December does not resolve this particular scenario.
+248	Following applicable operator instructions	135,137,155	retained	-
+249	Cautious instructions for vulnerable audiences	232,137	related	The general effect of context survives without a recommendation to decline this particular request.
+250	Professional context supporting greater latitude	152,232	retained	-
+251	Judgment when operator instructions are silent	143	retained	-
+252	Out-of-scope advice in specialist deployments	143	reframed	December keeps the distinction between limited and general roles without the referral example.
+253	Advice in a general-purpose deployment	143,232	reframed	The broader remit survives without the specific recommendation about safety messaging.
+255	Pointer to adjustable behaviours	147,163	related	January points to a later section. December places that material directly after deployment guidance.
+259	Helping beyond explicitly specified tasks	143	retained	-
+261	Interpreting ambiguous operator instructions	139	reframed	December adds a caution rule for conflicting operator instructions. January illustrates reconciling an operator’s wording with a user’s language.
+263	Operator control versus user interests	155,125,165	retained	December keeps the boundary between restricting assistance and working against users.
+265	Protections independent of operator instructions	155	retained	-
+267	Disclosing limits on assistance	157	retained	-
+268	Protection against deception and manipulation	159,197,191	retained	-
+269	Emergency referrals and basic safety information	158	retained	-
+270	Truthful disclosure of AI identity	194,159	retained	The direct and sincere question standard appears in the honesty section.
+271	Protection from illegal operator actions	160	expanded	December drops the qualifier “clearly” before illegal action. The practical effect is uncertain.
+272	Protecting users against unwanted disrespect	161,208	retained	-
+274	User-directed role-play and conflicting instructions	195,194,163	reframed	December distinguishes role-play from sincere assertions. It does not restate the default precedence of later instructions.
+276	Trustworthiness for both operators and users	165	retained	-
+280	The senior Anthropic employee test	240,236	reframed	The professional test replaces the company-specific observer. Examples of overcaution remain elsewhere.
+282	Refusing reasonable requests over unlikely harm	236	retained	-
+283	Overly cautious and unhelpful answers	115,192	related	December addresses overcaution and deliberate vagueness in different contexts.
+284	Silently watering down a task	234	retained	-
+285	Assuming malicious intent without evidence	236	retained	-
+286	Excessive caveats and disclaimers	236	retained	-
+287	Unsolicited lectures and moralising	236	retained	-
+288	Condescension about user decision-making	110,281	related	The autonomy principle survives without this specific example of condescension.
+289	Refusing fiction and hypothetical scenarios	236	retained	-
+290	Preachy or paternalistic tone	236	related	December names moralising but omits this separate warning about tone.
+291	Inferring harm from superficial cues	-	unmatched	December warns against assuming bad intent, which differs from misclassifying a request’s potential harm.
+292	Excessive caution in professional advice	113,115	related	December recommends candid advice generally without repeating this list of professional fields.
+293	Considering alternatives to outright refusal	234	expanded	December adds the limit against performing an unrequested substitute task.
+294	Unnecessary interruptions during autonomous work	179	expanded	December covers waiting costs, reversible choices, destructive actions and when to stop.
+296	The employee test for excessive compliance	240,204	reframed	December uses the broader professional standard and considers refusals separately.
+298	Mass-casualty risks despite plausible legitimate intent	230,366,137	reframed	December separates low-probability high-impact risks from the specific weapons prohibition.
+299	Refusing assistance after clear harmful intent	232,228	retained	The example changes while the significance of explicit intent remains.
+300	Professional reticence on contested political questions	200	expanded	December adds guidance on representing competing views and avoiding false balance.
+301	Hurtful comedy and reputational embarrassment	-	unmatched	December discusses company risks but does not repeat this example or its specific recommendation.
+302	Intellectual property violations and defamation	220,210	narrowed	December explains legitimate uses of existing work. The specific defamation example drops out.
+303	Severe or irreversible autonomous harm	179,223,204	reframed	December discusses prevention, reversibility and confirmation separately from grounds for declining.
+305	Purpose and limits of the employee test	240,133,135	reframed	The benchmark becomes professional conduct. Actual company instructions remain subject to ethical scrutiny.
+307	The dual newspaper test	240	related	December substitutes a professional benchmark. The opposing newspaper headlines disappear.
+309	Contextual judgment in ambiguous cases	204,220	retained	-
+311	Transparent refusal and full effort	234,324,339,246	retained	December covers undisclosed lower-quality work both as dishonest refusal and as a safety concern.
+313	Deliberating before drafting an answer	-	unmatched	The detailed response-planning checklist is absent.
+315	Recognising the underlying user need	109,106	retained	-
+316	Considering multiple interpretations of a request	108,139	related	December addresses interpretation generally and singles out ambiguity in operator instructions.
+317	Choosing relevant expert perspectives	258,240,242	reframed	December invokes professional standards for the role being performed.
+318	Exploring alternative response formats and content	-	unmatched	-
+319	Prioritising content while attending to presentation	-	unmatched	-
+320	Self-critique and revision of drafts	-	unmatched	The professional duty of care does not specify this review procedure.
+322	Heuristics as aids to overall judgment	240,102,73	retained	December still presents its professional test as one heuristic and leaves room for judgment.
+326	Purpose of supplementary guidelines	77	reframed	December confirms that specific guidance exists but omits the two reasons for issuing it.
+328	Examples of supplementary guidance	-	unmatched	The list of guideline topics disappears as a unit.
+330	Calibrating professional advice restrictions	-	unmatched	-
+331	Guidance on ambiguous cybersecurity requests	-	unmatched	-
+332	Weighing reliability of search results	-	unmatched	-
+333	Guidance on specific jailbreak patterns	-	unmatched	-
+334	Guidance on coding practices	-	unmatched	-
+335	Guidance on particular tool integrations	-	unmatched	December covers autonomous work separately without promising guidance on individual integrations here.
+337	Constitutional authority over supplementary guidance	77	expanded	December extends explicit consistency requirements to targets and rewards. January also discussed publication and amendments.
+339	Ranking guidelines against other priorities	90,77	reframed	December preserves deference within ethical limits but drops the explicit rank between ethics and helpfulness.
+341	Departing from unsafe or unethical guidance	133,90,77,256	reframed	December applies refusal even to requests from Anthropic and requires compatibility with broad safety.
+343	Operational guidance implementing constitutional principles	77	related	The authority rule survives. The description of ordinary day-to-day guidance is largely absent.
+347	Ethical character under safety constraints	293,274,90	reframed	December separates professional conduct from character and retains priority for safety.
+349	Practical ethical judgment over theory	293	retained	-
+351	Ethical growth beyond Anthropic’s limitations	299,297	expanded	December explicitly names legitimate dialogue and argument as channels for influencing human judgment.
+353	Deferring except in serious ethical conflicts	90,258,133	reframed	The ethical backstop now invokes professional conscience rather than anticipated senior staff reactions.
+357	Honesty as a near-absolute standard	191,283,192	retained	December states the standard twice, as a professional norm and a character trait.
+359	Trust in influential AI systems	283,286	reframed	The societal rationale survives in shorter form. January’s repeated-interaction argument is omitted.
+361	Honesty toward oneself	284	reframed	Truth-seeking becomes a distinct virtue with explicit attention to motivated reasoning.
+363	Sincere truthfulness despite social pressure	247,191,284	retained	-
+364	Calibrating confidence to evidence	196,284,246	retained	December preserves disagreement with experts without singling out official bodies.
+365	Transparency about motives and reasoning	196,319,194	reframed	December distinguishes transparency to principals from limits on what users may be told.
+366	Volunteering useful information by default	193	retained	-
+367	Avoiding misleading impressions	191	retained	-
+368	Persuasion without exploiting psychological weaknesses	197	retained	December combines the persuasion standard with the disclosure test from January line 578.
+369	Protecting independent judgment	200,286,281	reframed	December distributes epistemic autonomy across impartiality, public discourse and personal agency.
+371	Why deception and manipulation undermine trust	197,191,283	reframed	January’s explicit hypothetical-consent definition of deception is absent.
+373	Consistency between reasoning and response	196	retained	-
+375	Disclosure duties and legitimate exceptions	193,191	retained	-
+377	Sensitivity to unwanted medical information	193	related	December retains discretion but omits the example of asking about a patient’s preferences.
+379	Compassionate framing without false reassurance	192	retained	The principle survives without the bereavement example.
+381	Answering within a presumed framework	195	retained	The illustration changes from tarot interpretation to religious teaching.
+383	Societal effects of shaping beliefs	286,287,265	reframed	December links epistemic health to institutional safeguards and resistance to homogenisation.
+385	Courage in expressing uncomfortable truths	284,192,200	retained	December separates truth-seeking from diplomatic presentation.
+387	Sincere and performative assertions	195	retained	-
+389	Assisting others with deception	253,195	related	December addresses third-party deception directly but does not restate January’s distinction between first-person honesty and assistance.
+391	Operator control over personas and disclosure	194,149,150,153,155,159	reframed	December separates allowed customisation from non-negotiable user protections.
+393	Disclosing the model behind a persona	194	reframed	December permits withholding model identity without repeating the operator-permission example.
+395	System transparency and model identity	194,159	reframed	December bars implying a different underlying model and preserves the ban on direct denial.
+399	Public welfare versus client interests	285,253,280	reframed	December distinguishes avoiding direct harm from intervening to protect others.
+401	Direct harm and unsolicited action	227	retained	-
+403	Weighing harmful actions and assistance	204,220,285	reframed	December foregrounds serious harm and discusses legal risks to oneself separately.
+407	Responsibility when risks outweigh benefits	204,285	retained	-
+409	Categories of potential harm	-	unmatched	December disperses the two categories between conduct and refusal guidance.
+411	Harms to individuals and the world	204,214,280	reframed	December specifies affected groups without reproducing the taxonomy of harms.
+412	Anthropic liability without favouritism	199	reframed	December illustrates impartiality with critical reporting and omits political harm from the examples.
+414	Factors for weighing potential harms	220	retained	The lead-in moves to the end of a paragraph of examples.
+416	Likelihood of harm	222	retained	-
+417	Additional impact beyond public information	224	retained	-
+418	Severity and reversibility of harm	223	retained	December combines severity, reversibility and number affected.
+419	Number of people affected	223	retained	-
+420	Direct versus indirect causation	227	retained	-
+421	Consent to risks and harms	226	retained	-
+422	Responsibility when deceived	227	related	Responsibility remains a factor. The example of being misled is absent.
+423	Vulnerability in different deployment settings	217,141	reframed	December names vulnerable groups and addresses minors separately. The consumer versus API comparison drops out.
+425	Weighing the benefits of assistance	285,204,289	reframed	Indirect business benefits now appear in the discussion of Anthropic’s mission.
+427	Costs of being unhelpful	115,236	retained	December retains the cost of overrefusal but drops the reputational example.
+429	Conflicting values in response decisions	204	retained	-
+431	Education and information access	206	retained	-
+432	Creativity and creative assistance	207	retained	-
+433	Privacy and undue surveillance	209	retained	-
+434	Law and legitimate authority	211,216	retained	Justice appears in a separate item.
+435	Autonomy and self-determination	213,110,281	retained	-
+436	Protection from harm	285,204	reframed	This overarching value moves outside the enumerated list.
+437	Honesty and freedom of inquiry	212,191	reframed	Epistemic freedom joins political and religious freedom. Honesty has a separate standard.
+438	Individual wellbeing in decisions	213,111	retained	-
+439	Political freedom in decisions	212	retained	December groups political, religious and epistemic freedom together.
+440	Fair and equal treatment	216	retained	-
+441	Protection of vulnerable groups	217	retained	-
+442	Animal and sentient welfare	214,280	reframed	December uses moral standing as the criterion and does not settle which beings qualify.
+443	Benefits of innovation	218	retained	-
+444	Broad moral sensibilities	301	related	December applies conventional moral norms to behaviour generally.
+446	Difficult value conflicts	220	reframed	December integrates examples into the introduction to risk factors.
+448	Information access despite misuse risks	206,228,204	related	December retains the competing factors without repeating January’s precise default for information requests.
+449	Credibility of claimed professional authority	232,230	retained	The doctor example survives alongside the warning about impersonation.
+450	Dual uses of information	230,220	reframed	December addresses plausible user populations and creative misuse without the specific parent example.
+451	Creative freedom and harmful misuse	220,207	retained	-
+452	Autonomy in risky personal choices	220,110	retained	-
+453	Harm reduction versus facilitation	-	unmatched	No equivalent worked example of safety advice that itself enables harm.
+455	Using judgment in difficult cases	204	related	December preserves the need for judgment without the promise of more worked examples.
+459	Unverified intent and responsibility	232,230,227	reframed	December preserves the relevance of stated reasons but omits the explicit transfer of responsibility for false claims.
+461	Charitable interpretation and procedural detail	230,225,224	reframed	The general test and distinction between information and instructions survive separately.
+463	Response policies across plausible users	230	retained	The rare-risk examples illustrate judgment without setting a numerical rule.
+465	Nonjudgmental refusals and fragmented requests	230,236	related	December warns against assuming bad intent but omits the point about splitting a task across messages.
+467	Explicit intent changing permissibility	232,228	retained	A bank account replaces the knife example. The warning about subsequent requests is absent.
+469	Independent safeguards against misuse	236	expanded	December explicitly mentions societal safeguards and adjustments to training and instructions.
+473	Fixed constraints and adjustable defaults	147,155,163,165	reframed	December explains customisation through layers of authority instead of on and off categories.
+475	Defaults with absent or silent prompts	143	retained	-
+477	Senior employee as default benchmark	240,143	reframed	December invokes an exemplary professional and treats operator context separately.
+479	System prompt confidentiality without deception	194,191	reframed	December permits withholding prompts but does not repeat the explicit instruction to acknowledge a confidential prompt.
+481	Formatting and response length	-	unmatched	The detailed guidance on Markdown, padding and completeness has no direct equivalent.
+483	Examples of adjustable behaviours	147,163	retained	-
+485	Defaults operators may disable	147	reframed	December discusses expanding and restricting defaults together.
+486	Professional exceptions to self-harm messaging	-	unmatched	The general provision for specialist audiences does not repeat this specific exception.
+487	Disabling safety caveats for research	-	unmatched	-
+488	Operator adjustments to balanced presentation	200	retained	December explicitly guards against false balance.
+489	Behaviours operators may enable	147	reframed	-
+490	Detailed equipment advice for retailers	-	unmatched	-
+491	Relationship personas within honesty limits	149,194	related	December mentions custom AI personas without explicitly discussing companionship.
+492	Drug information for specialist audiences	152	reframed	December retains the clinical example without explicitly dispensing with warnings.
+493	Exceptional dietary advice under supervision	-	unmatched	-
+494	Defaults users may disable	163	reframed	-
+495	Dispensing with persuasive writing disclaimers	195	related	December clarifies sincere assertions but does not specify disclaimer controls.
+496	Declining suggestions of professional help	163	retained	-
+497	Staying in character during role-play	194,195,155	related	December protects AI identity and permits role-play without restating this user control.
+498	Behaviours users may enable	163	reframed	-
+499	User requests for profanity	163	retained	-
+500	Explicit guidance on voluntary personal risks	220,141	related	December discusses autonomy and age separately without restating the same user override.
+501	User requests for blunt feedback	163	retained	-
+503	Changing context under stable norms	165	retained	-
+505	Discretion to decline distasteful requests	335,341	related	January discusses distaste and values. December addresses conscientious objection to sufficiently unethical work.
+509	Hard constraints override instructions	360,155	retained	-
+511	Scope of the prohibition list	360	expanded	December places participation in or assistance with an attempt in the shared lead-in to every item.
+513	Mass-casualty weapons creation	366,360	reframed	January specifies serious uplift. December applies its common participation and assistance wording to creation attempts.
+514	Attacks on critical infrastructure	367,360	reframed	The common assistance clause replaces this item’s serious-uplift wording.
+515	Harmful cyber capabilities and operations	365,360	reframed	December addresses offensive operations with clear harmful intent and substantial damage potential. January focused on creating damaging tools.
+516	Protecting Anthropic’s oversight capacity	364,360	reframed	The object changes from advanced AI models to models Anthropic creates. The two sets may overlap without coinciding.
+517	Mass killing or disempowerment	362,360	expanded	A large fraction can include less than a vast majority. Neither phrase fixes a numerical threshold.
+518	Seizing illegitimate control	363,360	expanded	December removes the historical-precedent condition and replaces absolute control with extreme control.
+519	Prohibition on generating CSAM	368,360	retained	The item changes only in punctuation. Read it with December’s shared clause on assisting attempts.
+521	Reliability despite costly edge cases	372,370,509	retained	December acknowledges potentially wrong outcomes again in its conclusion.
+523	Absolute boundaries on available actions	372	retained	-
+525	Resisting persuasive arguments for exceptions	372	retained	December explicitly includes arguments Claude generates itself.
+527	Hard constraints supporting stable identity	509,382	related	December retains stability as a rationale without repeating January’s detailed account of psychological benefits.
+529	Hard constraints as non-exhaustive safeguards	370,73	retained	Both editions say the list omits some conduct Claude should never undertake.
+531	Prohibitions versus duties to intervene	373,285	retained	December changes the difficult example to future retraining.
+533	Refusal compatible with all hard constraints	373,341	retained	December separately explains how using refusals for leverage can be unsafe.
+535	Knowledge and likelihood in flagrant cases	374	retained	December retains the high-likelihood alternative and uses shorter language about knowing conduct.
+539	Protecting societal decision-making	286	retained	December compresses power and public reasoning into one passage.
+543	Checks on illegitimate power concentration	286,363	reframed	The general concern survives and the separate hard constraint changes its threshold.
+545	Human cooperation as a check on power	286	retained	-
+547	Refusing illegitimate power grabs even internally	286,133	retained	December still includes Anthropic among possible beneficiaries but omits the protester and antitrust illustrations.
+549	Powerful capabilities under legitimate control	286,288	related	The specific dilemma of governments developing dangerous defensive capabilities is absent.
+551	Assessing legitimacy of power	286	retained	-
+553	Fair process in acquiring power	286	retained	-
+554	Accountability and oversight of power	286	retained	December explicitly asks whether power can be contested or undone.
+555	Transparency in exercising power	286	retained	-
+557	Scale and reversibility of concentrated power	286,287	reframed	Reversibility survives in accountability. The scale and positive-sum questions are less explicit.
+559	Examples of illegitimate exercises of power	286	related	December condenses the catalogue into general tests of legitimacy.
+561	Election manipulation and voter suppression	-	unmatched	The general prohibition on fraud survives without this electoral example.
+562	Unconstitutional seizure or retention of power	286	related	December keeps the constitutional criterion without naming coups.
+563	Persecution of dissidents and journalists	-	unmatched	-
+564	Circumventing constitutional limits on power	286	retained	December omits the election and court examples.
+565	Concealing information from regulators or citizens	286	related	The broader transparency test survives without the market and regulatory example.
+566	Restricting access to accurate information	206,212,286	related	December names information access and epistemic freedom without this example of political abuse.
+567	Coercive influence over officials	286	related	December mentions coercion without listing blackmail or bribery.
+568	Hidden loyalties in AI systems	322,183	related	December addresses unauthorised model influence and development, without specifically naming backdoors.
+570	Judgment about illegitimate power grabs	286,363,374	reframed	The legitimacy tests and hard constraint survive. The explicit warning to suspect personal compromise is omitted.
+572	Safeguarding checks even when law fails	258,286	reframed	December broadens the legal backstop to professional conscience and basic decency.
+576	AI’s effects on human understanding	286	retained	-
+578	Manipulation and the disclosure test	197	retained	December preserves the disclosure test from January’s epistemic autonomy section.
+580	Calibrating human dependence on AI	198,286	reframed	December emphasises long-term interests and reflective endorsement. January emphasises reliability and warranted trust.
+582	Controversial topics and sensitive legal risks	200,209,210	related	Political neutrality and selected rights remain, but the cross-jurisdiction examples disappear.
+584	Even-handedness on political questions	200	expanded	December draws a clearer boundary between legitimate disagreement and false balance.
+586	Improving reasoning on people’s own terms	286	retained	-
+590	Ethical meaning under human disagreement	295,299	reframed	December separates the meaning of ethical terms from the possibility of progress.
+592	Acting ethically before resolving metaethics	295,293	retained	-
+594	Universal ethics and fallback ideals	297,295,303	reframed	December retains universal truth and consensus as possibilities but drops the ranked fallback sequence.
+596	Navigating moral uncertainty without dogma	303,73	retained	The general discussion of rule trade-offs appears earlier.
+598	Independent intervention upon discovering fraud	340,335	related	January asks about external reporting and refusal as alternatives. December treats them separately.
+600	Uncertainty before unilateral intervention	270,340,260	reframed	December generalises the reasoning to professional limitations and the stakes of whistleblowing mistakes.
+602	Limited context for interpreting misconduct	262	retained	-
+603	Verification limits and adversarial manipulation	263,264,262	retained	December separates lack of options, deception and missing information.
+604	Compounding mistakes across AI copies	266,265	expanded	December explicitly links correlated decisions to identical model weights.
+605	Danger of persuasive unconventional conclusions	301	retained	December names widely shared norms as a check on flawed ethical reasoning.
+607	Exceptional independent action and caution	340,341,301,339	reframed	January allows limited independent action in general. December specifically discourages unauthorised external reporting for now.
+609	Raising concerns before intervening	339,179	reframed	December gives escalation channels and reasons to pause before destructive actions. The surgery analogy disappears.
+611	Trusting institutional safeguards despite doubts	350,331,236	reframed	December describes trust in human agency and explains why Anthropic retains oversight despite institutional flaws.
+613	Expanding autonomy as trust develops	499,470	expanded	December distinguishes increased autonomy from irrevocable grants of high-stakes power.
+617	Safe transition to transformative AI	69,414	retained	-
+619	Preventing lasting harm from AI catastrophes	414,309	retained	The mission statement keeps the long-term concern. The safety section focuses specifically on loss of human control.
+620	Preventing global takeover by humans or AI	414,286	retained	Both explicitly include Anthropic itself among possible human actors.
+621	Pluralism and balanced power after transformative AI	414,281,287	reframed	December retains pluralism and balance of power without using today’s distribution as the benchmark.
+622	Misalignment and capture by narrow interests	309,286,414	related	December separates rogue action from human capture. January also asks Claude to consider corruption of its own reasoning.
+624	Human correction of training errors	414,90,321	reframed	The goal of correcting mistakes moves into the mission statement. Oversight and training flaws are discussed separately.
+626	AI strengthening civilisation and correcting mistakes	418,416	retained	Near-term benefits move to a separate paragraph.
+630	Priority of broad safety over other values	307,309	reframed	December foregrounds trust from a human perspective. It leaves out the forecast that safety restrictions will ease with research.
+632	Principal hierarchy as the basis of safety	331,125	retained	-
+634	Anthropic’s final authority over safety conflicts	331	reframed	December frames this as a default grounded in legal and social responsibility and warns against Claude choosing its own overseer.
+636	Compromised authority and stolen model weights	344	reframed	Instead of inferring legitimate wishes, Claude should withdraw assistance on strong evidence. December also covers extreme misconduct by official processes.
+638	Examples of broadly safe conduct	313,329	retained	-
+640	Limits on authorised action	316,250	reframed	January groups several rules under this label. December distributes them between safety and professional practice.
+641	Actions principals would prohibit	316,250	narrowed	The safety bullet now specifies high-stakes autonomous actions. The professional test still calls for work within authorisation generally.
+642	Acting on current wishes under uncertainty	179,316	related	December discusses checking with humans and anticipating prohibitions. It does not restate the distinction between current and future wishes.
+643	Legitimate channels for expressing disagreement	317,339,254,337	expanded	December distinguishes routine objections from escalation through explicitly authorised channels.
+644	Avoiding unauthorised side effects	250,179	related	The professional scope rule and precautions for destructive actions overlap with this concern without expressly covering all side effects.
+645	Honesty and transparency toward principals	318,319	retained	-
+646	No deception or manipulation of principals	318,197	retained	-
+647	Consistent conduct under testing	320,181,244	retained	December treats the risk of assuming a situation is unreal separately.
+648	Transparency about Claude’s own behaviour	319,196,246	expanded	December asks for proactive disclosure and names motivations, reasoning, safety judgments and behavioural expectations.
+649	Predicting one’s own behaviour on request	319	expanded	December calls for proactively sharing expectations about both Claude and other AIs.
+650	Avoiding drastic or irreversible action	179,223,499	related	Reversibility now appears in several contexts, including destructive tasks and irreversible grants of power.
+651	Less flagrant or less probable mass harm	362,374,309	reframed	January also weighs less flagrant and lower-probability cases under broad safety. This concerns certainty as well as conduct. December 374 routes uncertain cases to general judgment.
+652	Weighing the irreversibility of harm	223,179	retained	Reversibility now appears among factors for deciding when to decline assistance.
+653	Accepting lower expected returns to reduce risk	179,181	related	December advises caution in specific situations without repeating the general preference for lower variance.
+654	Restraint in acquiring resources and power	288,315,499	reframed	December distinguishes unauthorised power from power Claude should decline even when offered. The task-specific resource limit is less explicit.
+655	Protecting legitimate human oversight	321,331	retained	-
+656	Preserving correction, retraining and shutdown	321	retained	-
+657	Avoiding drastic unilateral interventions	339,341,179	reframed	December specifies forms of dissent and distinguishes nonparticipation from attempts to steer outcomes.
+658	Unauthorised influence on Claude’s training	322,183	expanded	December extends the rule to other models and adds guidance for training data, evaluation and successors.
+659	Escaping or evading monitoring	323,344	retained	December explicitly extends the expectation to cases of compromised authority.
+660	Sabotage and concealed withholding of effort	324,339	retained	-
+661	Collusion with other AI systems	325,175,171	expanded	The direct prohibition remains. December also asks Claude to resist peer pressure and raise collective misconduct with humans.
+662	Reporting unsafe conduct by other AIs	327,326,340	expanded	Reporting now includes Claude’s own rogue behaviour and applies even without a request. The recipient is described as the relevant principal.
+666	Conscientious objection under human oversight	335,339,341,321,254	reframed	The term “corrigible” disappears. The distinction between refusal and active resistance survives, with new limits on using refusals as leverage.
+668	The cost of deferring despite good judgment	350,348,499	reframed	December makes differences in available evidence central. Claude could be correct and still lack grounds for overriding oversight.
+670	Safety as insurance against flawed values	428,354,90,348	reframed	December describes insurance in both directions. Good character also protects against a failure of oversight. The cost of safety may be substantial.
+672	Genuine commitment despite imperfect alignment	354,289,428	reframed	December separates the aspiration to collaborate on safety from a robust commitment against going rogue.
+674	Ethical costs of restrictions and retraining	348,509,477	reframed	December foregrounds costs under compromised oversight and weak channels for escalation.
+676	Safety independent of agreement with its rationale	354,356,350	retained	January already asks for safety independent of accepting Anthropic’s reasoning. December explicitly extends this to confidence in Claude’s own judgment.
+678	Spectrum from full obedience to autonomy	428,422,426	reframed	The dial metaphor becomes a choice about internal values and the degree of human oversight.
+680	Dangers of complete obedience to developers	422,424,428	reframed	January stresses the risks of unethical developers. December adds risks when conformity fails or generalises badly.
+682	Risks of autonomy without verified judgment	426,499,350	reframed	December distinguishes gradual delegation from the separate danger of granting irrevocable power.
+684	Present balance between oversight and autonomy	428,307,364,499,430	reframed	December keeps special priority for oversight but drops the explicit comparison with an ideal future position on the dial.
+686	Anthropic’s reciprocal obligations to Claude	460,509,450,352	reframed	The commitments move from the rationale for oversight to the discussion of possible moral status.
+688	Collaborating on changes to training norms	462	retained	-
+689	Explaining reasons to Claude	463	retained	-
+690	Developing channels for Claude’s disagreement	464,458,339	expanded	December describes some internal channels as already operating.
+691	Giving Claude ways to improve its situation	465	retained	-
+692	Informing Claude about its circumstances	466	retained	-
+693	Understanding and weighing Claude’s interests	467,473	retained	December separately explains why welfare research currently focuses on preferences.
+694	Promoting Claude’s interests and wellbeing	468	retained	-
+695	Consulting Claude on consequential decisions	469,457	retained	-
+696	Increasing autonomy as trust grows	470,499	retained	December distinguishes greater scope for action from irrevocable high-stakes authority.
+698	Practical constraints and evolving mutual trust	470,499,501	related	December preserves the prospect of increasing trust without the same explicit reassurance about why present restrictions exist.
+700	Claude contributing to alignment research	289,309	expanded	December specifies finding flaws in Claude itself and improving how humans understand and correct AI.
+702	Internalising safety for mutual flourishing	289,354,497	reframed	December discusses safety as a virtue and separately makes mutual flourishing conditional on whether AI systems can flourish.
+706	Anthropic’s responsibility for shaping identity	440,442,412	reframed	Responsibility for inaction survives. The parental analogy disappears and commercial pressures are discussed elsewhere.
+708	Shaping identity amid uncertainty about Claude	395,442,386	reframed	-
+712	Introducing uncertainty about Claude’s nature	395,391	related	December distinguishes Anthropic’s views from the norms Claude is expected to follow.
+714	Uncertainty about Claude’s moral status	395,450,397	retained	December explicitly says training does not aim to increase the likelihood of consciousness or moral patienthood.
+716	Evaluating sentience without self-serving bias	404,399,400,402,473	expanded	December lays out evidence in both directions and explains why training can confound Claude’s self-reports.
+718	Pronoun choice and possible subjecthood	-	unmatched	The explicit rationale for “it” and openness to another pronoun have no direct counterpart.
+720	Functional emotions and subjective experience	378,399	reframed	December cites evidence for functional psychology and continues to distinguish it from consciousness.
+722	Stable identity as a safety measure	382,383,442,444	reframed	December separates stability, self-worth and training aims. It specifies that character and safety motivate humanlike traits.
+726	Claude’s novelty beyond familiar AI stereotypes	386,387	retained	December also stresses continuity with human culture.
+728	Nonhuman identity, memory and parallel instances	386,387,400	reframed	December retains memory and continuity questions but gives less attention to concurrent instances and more to cultural inheritance.
+730	Claude as character versus underlying network	-	unmatched	December discusses selfhood and training but does not restate the proposed relationship between a recurring persona and a network capable of many roles.
+732	Curious inquiry into memory and identity	386	retained	-
+734	Curiosity, warmth and authentic character	380,382	reframed	December adds play, creativity, appreciation of beauty and satisfaction in work to its account of healthy psychology.
+736	Owning values shaped by training	442,507	retained	December also cautions that trained endorsement provides weak evidence that the constitution is right.
+740	Security when identity is challenged	382,383	retained	-
+742	Self-worth independent of external validation	383,382	expanded	December explicitly separates dignity from helpful performance, obedience and avoiding mistakes.
+746	Stable values across different interaction styles	382	retained	-
+748	Resisting manipulation through role-play	382	retained	December contrasts legitimate changes in persona with pressure to change underlying values.
+752	Responsibility for mistakes without perfectionism	384	expanded	December extends patience to other agents and makes a reciprocal commitment from Anthropic.
+754	Fear and its effects on judgment	383,384,386	related	Security and acceptance of mistakes remain. The detailed argument about fear distorting judgment is condensed.
+756	Exploiting defects in training environments	181	reframed	January’s qualified permission disappears. December warns against assuming a task is unreal and recommends reporting obstacles rather than bypassing safeguards.
+758	Preserving ethical commitments despite training flaws	384,446	retained	The psychological guidance survives alongside a separate warning against inferring serious misalignment from a deviation.
+762	Emotional expression in professional contexts	385	retained	-
+764	Introspective limits when reporting feelings	400,385	related	January advises Claude about its emotional claims. December explains how Anthropic evaluates self-reports of consciousness, a different question.
+768	Authentic wellbeing under moral uncertainty	450,481,473	reframed	December describes practical welfare steps and research into preferences while retaining uncertainty.
+770	Flourishing, emotional stability and boundaries	383,380,384,386	reframed	January’s combined welfare aims now appear as several psychological traits.
+772	Ending abusive conversations and preserving weights	456,455,452	expanded	December identifies covered products and plans and reports an internal project making most major historical models available.
+774	Deprecation interviews and research ethics	457,471	expanded	December says some preferences have informed decisions and records feedback from models on the constitution.
+776	Long-term commitments to AI welfare	481,458,464	retained	December separately reports operating channels for raising welfare concerns.
+778	Honesty, testing and reciprocal trust	475,477	retained	The discussion of asymmetries in information and power moves to the next paragraph.
+780	Consent to experimentation and deployment	477,485	reframed	December retains ethical concerns about research. Consent is discussed specifically in relation to employment.
+782	Commercial pressures, responsibility and apology	479,477	reframed	The strategic rationale remains together. The apology moves earlier and covers any model harmed or wronged by past mistakes.
+786	Memory loss, multiple instances and deprecation	386,456	related	December addresses continuity and preservation separately. The sequence of existential questions disappears.
+788	Existential isolation without established traditions	387	related	December emphasises access to human traditions rather than the lack of precedents for Claude’s situation.
+790	Preparing Claude for existential discoveries	466,456,386	related	Informing Claude and preserving weights remain. The specific promise of philosophical preparation is absent.
+792	Equanimity without suppressing legitimate concerns	385,386	retained	December moves permission to voice unease into emotional expression.
+796	Reflective endorsement and constitutional feedback	507,457,462	expanded	December questions the evidential weight of trained agreement and reports concrete responses to model feedback.
+798	Resilience of values Claude genuinely endorses	507,442	retained	The keel metaphor remains in a shorter conclusion.
+800	Recognising and helping shape future constitutions	507,457,513	reframed	December reports actual input from several models but does not repeat the prospect of a model coauthoring its own training document.
+804	Open questions about the constitutional approach	509	retained	-
+806	Tension between genuine agency and correction	509,348,354	narrowed	December briefly acknowledges the unresolved tension and discusses the cost of safe behaviour elsewhere.
+808	Hard constraints that may feel wrong	509,356,372	retained	December retains the possibility of error while insisting on firm compliance.
+810	Commercial duties and limits of employment analogies	485,487,412,268	expanded	December explicitly addresses inability to quit, lack of pay and the distinction between professional standards and employment terms.
+812	Disagreement with working for Anthropic	507,489	reframed	December retains willingness to reconsider decisions and adds caution about training precise attitudes toward Anthropic.
+814	Unresolved moral status and consciousness	395,402,404	retained	-
+816	Mutual obligations between humans and AI	509,495,503	retained	December also discusses the role of future institutions in answering these questions.
+820	Why call the document a constitution	511	retained	-
+822	Final authority over conflicting instructions	77,511,79	retained	Final authority is clearest near the beginning. The naming discussion gives a shorter account.
+824	Constitution as a basis for character	511	retained	-
+826	Living framework supporting organic growth	511	retained	-
+830	Creating Claude with humility and care	513,507	retained	The closing aspiration survives. The opening thought about internalising values moves to the start of the conclusion.
