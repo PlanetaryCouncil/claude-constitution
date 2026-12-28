@@ -217,6 +217,11 @@ for a,b in constraints.items():
 for j,p in enumerate(PB):
     align([x for i in by_dest[j] if jan[PA[i][0].line][2] != "related" for x in PA[i]], p)
 
+# When several January passages share a row, the one with the most closely matched words goes
+# first, level with the December text. The rest keep January's order.
+for old in by_dest.values():
+    old.sort(key=lambda i: (-sum(len(tokens(x)) for x in PA[i] if id(x) in twin), i))
+
 # Mark the sentences containing supporting text independently of the redline. A quote
 # can start inside a sentence or contain a Markdown link.
 evidence = collections.defaultdict(list)
@@ -261,12 +266,17 @@ def label(f, para):
         title = ("January " + ", ".join(f'<a class="away" href="#a{PA[k][0].line}">{PA[k][0].line}</a>'
                                       for k in by_dest[j])) if count else ("Related elsewhere" if links else "No parallel identified")
     if links: title += " · See also" + links
-    note = f'<div class="remark">{esc(comment)}</div>' if comment != "-" else ""
     return (f'<div class="status" id="t{ident}" data-kind="{relation}">'
-            f'<strong>{esc(theme)}</strong><div>{title}</div>{note}</div>')
+            f'<strong>{esc(theme)}</strong><div>{title}</div></div>')
+
+def remark(f, para):
+    comment = (jan if f == F1 else dec)[para][-1]
+    return f'<div class="remark">{esc(comment)}</div>' if comment != "-" else ""
 
 def cell(items, f, heads=None):
-    out, last = "", None
+    """The first passage's heading, label and text each get a grid row shared with the
+    other column, so they start at the same height. Everything after goes in .rest."""
+    out, last, lead = "", None, ""
     for para, g in ((k, [x for x in items if x[0].para == k]) for k in dict.fromkeys(x[0].para for x in items)):
         if heads and g[0][0].sec != last:
             last = g[0][0].sec
@@ -274,7 +284,9 @@ def cell(items, f, heads=None):
         li = re.match(r"\s*(\* |\d+\. )", g[0][0].text)
         out += label(f, para)
         out += f'<p{" class=li" if li else ""}>{src(f, para)}{" ".join(h for _, h in g)}</p>'
-    return out
+        if not lead: lead, out = out, ""
+        out += remark(f, para)
+    return lead + (f'<div class="rest">{out}</div>' if out else "")
 
 keys = collections.defaultdict(list)
 for n, r in keyrow.items(): keys[r].append(n)

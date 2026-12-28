@@ -76,6 +76,17 @@ class DiffTests(unittest.TestCase):
         self.assertNotIn('<mark>', self.row('b181'))
         self.assertIn('Reframed', self.row('b181'))
 
+    def test_columns_line_up(self):
+        # Each filled column starts with an optional heading, one label and one passage.
+        cells = re.findall(r'<div class="(?:old|new)">(.*?)(?=<div class="(?:new|row|sec|rest)|</main>)', self.page, re.S)
+        self.assertGreater(len(cells), 400)
+        for c in cells:
+            self.assertRegex(c, r'^(<h4>.*?</h4>)?<div class="status"')
+            self.assertEqual(c.count('class="status"'), 1)
+            self.assertEqual(c.count('class="ln"'), 1)
+        row = self.row('b69')
+        self.assertLess(row.index('id="a617"'), row.index('id="a89"'))
+
     def test_semantic_links(self):
         labels = dict(re.findall(r'class="status" id="t([ab]\d+)"(.*?)</div>', self.page))
         self.assertEqual(len(labels), 660)

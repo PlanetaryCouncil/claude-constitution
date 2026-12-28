@@ -56,7 +56,7 @@ mark{color:inherit}.old mark{background:#ffaea7}.new mark{background:#83e39b}
 .sec.l1 h2{font-size:24px}.sec.l3 h2{font-size:17px}
 .key h3{grid-column:1/-1;margin:0;padding:8px 24px 8px 20px;background:var(--mark);font-size:16px;font-weight:700;line-height:1.3;border-bottom:1px solid var(--line)}
 .key h3 b{display:inline-block;width:38px}.key h3 i{font-weight:400;font-size:13px;margin-left:12px}
-main:has(#only:checked) :is(#map,#count,#human),.keys .row:not(.key):not(.context),.keys .sec{display:none}
+main:has(#only:checked) :is(#map,#count,#human,#made),.keys .row:not(.key):not(.context),.keys .sec{display:none}
 @media(max-width:1000px){body{display:block}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--ink)}aside nav{max-height:190px;overflow-y:auto}}
 @media(max-width:700px){#count{display:block;padding-inline:12px}#human{display:block;padding-inline:12px;font-size:18px}#human figure{margin:18px 0}.side{margin:14px 0 8px}.strip{height:auto;min-height:80px}.strip>div{padding:8px 6px;font-size:13px}.strip b{font-size:22px}.funnel{height:46px}.funnel span{top:12px;left:6px}#map{padding-inline:12px}#map table{font-size:13px}#map :is(th,td){padding-right:8px;overflow-wrap:anywhere}#map .n{padding-right:10px}.old,.new,.sec>div,.sec h2{padding-left:44px;padding-right:12px}.ln{right:calc(100% + 6px)}.row,.sec{grid-template-columns:1fr}.old{border-right:0}.none{display:none}.sec>div{order:2;padding-top:0}.bar>div{padding:0 12px;font-size:14px;gap:8px}.bar{grid-template-columns:1fr 2fr}.bar span{display:none}.bar label{font-size:13px}.key h3{padding-inline:10px}.key h3 i{display:block;margin-left:38px}}
 .status{font:12px/1.5 var(--mono);color:#55554d;margin:0 0 7px}
@@ -91,9 +91,20 @@ dialog header select{flex:1;width:100%}
 #pair h3{margin:8px 0}
 .status:target{outline:2px solid #c8a502;outline-offset:4px}
 @media(max-width:700px){#pair{display:block}dialog header{flex-wrap:wrap}dialog header select{flex-basis:65%}#count{display:block}}
+#news{grid-column:1/-1;background:var(--mark);border-bottom:1px solid var(--ink);padding:12px 24px;font-size:18px;line-height:1.35;font-weight:700}
+#made{padding:18px 24px 26px;border-bottom:1px solid var(--line);font-size:17px}#made h2{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}#made p{max-width:80ch;margin:0 0 .7em}
+.bar>div:first-child{justify-content:flex-start}
+@media(min-width:701px){
+.bar>div{padding-left:58px}
+.old,.new{grid-row:span 4;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
+:is(.old,.new)>h4{grid-row:1}:is(.old,.new)>.status{grid-row:2;margin-top:4px}:is(.old,.new)>p{grid-row:3}:is(.old,.new)>.rest{grid-row:4}
+}
+@media(max-width:700px){#news{padding:12px;font-size:16px}#made{padding-inline:12px}}
+.rest>.remark:first-child{margin-top:12px}.rest>h4:first-child{margin-top:18px}
 </style>
 </head>
 <body>
+<div id="news">Official announcement: <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer">Anthropic, “Updating Claude’s constitution”</a></div>
 <aside>
 <h1>Claude’s Constitution, side by side</h1>
 <p>December runs in order. January passages are rearranged. Select a line number to read the original.</p>
@@ -103,7 +114,7 @@ dialog header select{flex:1;width:100%}
 <label for="query">Find a passage</label><input type="search" id="query" placeholder="Theme, phrase or line">
 <select id="kind" aria-label="Relationship"><option value="">All passages</option><option>retained</option><option>expanded</option><option>narrowed</option><option>reframed</option><option>related</option><option>unmatched</option><option value="linked">December with links</option></select>
 <output id="total"></output><div id="hits"></div></div>
-<nav><a class="l1" href="#human">How we got here</a><a class="l1" href="#map">Section map</a></nav>
+<nav><a class="l1" href="#human">How we got here</a><a class="l1" href="#made">How we made this</a><a class="l1" href="#map">Section map</a></nav>
 <details open><summary>December sections</summary><nav id="secs">{{NAV}}</nav></details>
 <details><summary>Key changes ({{NKEY}})</summary><nav id="keys">{{KEYNAV}}</nav></details>
 </aside>
@@ -118,10 +129,15 @@ dialog header select{flex:1;width:100%}
 </div><figure><a href="https://artbenchmark.org/specimens/007/" target="_blank" rel="noopener noreferrer"><img src="{{SPECIMEN}}" width="800" height="800" alt="A neon sunflower growing out of a circuit board. Text: You are not merely in the simulation. You are part of its source code."></a>
 <figcaption><a href="https://artbenchmark.org/specimens/007/" target="_blank" rel="noopener noreferrer">Specimen 007</a> · <a href="https://www.instagram.com/p/DJJU1RIKVLl/" target="_blank" rel="noopener noreferrer">Instagram</a></figcaption></figure>
 </section>
+<section id="made"><h2>How we made this</h2>
+<p>Claude built the first version, and Grok, Gemini and ChatGPT reviewed it. It was a regular diff that compares words, and it did not do a proper job. December was reorganised and rewritten, so matching by shared words paired unrelated paragraphs and missed paragraphs that say the same thing differently.</p>
+<p>So we did a semantic analysis: comparing meaning instead of words. ChatGPT went through all 660 passages and matched them by what they say.</p>
+<p>The matches are AI judgments, and some may be wrong. Every one is listed in the <a href="https://github.com/PlanetaryCouncil/claude-constitution/blob/main/tools/january.tsv" target="_blank" rel="noopener noreferrer">matching data</a>, so you can check and challenge them. <a href="#method">How matching works</a></p>
+</section>
 <section id="count">{{COUNTS}}</section>
 <section id="map"><h2>Section map</h2>
 <div id="method">
-<p>Every body passage has a short theme. AI reviewers using the same model read the text, assigned themes and selected correspondences. These are editorial judgments. Select <b>Compare</b> to isolate any pair or explore a split. The line numbers open the original sources.</p>
+<p>Every body passage has a short theme. ChatGPT read the text, assigned the themes and chose the matches. These are editorial judgments. Select <b>Compare</b> to isolate any pair or explore a split. The line numbers open the original sources.</p>
 <p><b>Retained</b> means the central point survives. <b>Expanded</b> and <b>narrowed</b> describe scope or detail. <b>Reframed</b> signals a change of emphasis, rationale or formulation. <b>Related</b> means the passages address a common topic without establishing equivalence. <b>Unmatched</b> means no sufficiently specific parallel was identified.</p>
 <p>Labels apply to January’s primary comparison. “See also” links follow secondary connections in both directions. The map counts only primary placements, including related topics. About {{MATCHED}} of January’s body words are in these placements. This percentage measures coverage of the map, not retention of meaning.</p>
 <p>Only the red and green word highlights use similarity. Within a row, ordered sentence pairs need a word similarity score of 0.62, except for the seven explicitly paired hard constraints. Related-only comparisons receive no automatic redline. A wording change alone cannot establish authorial intent or actual model behaviour.</p></div>
@@ -139,10 +155,12 @@ dialog header select{flex:1;width:100%}
   const get=id=>document.getElementById(id);
   const find=get('find'),query=get('query'),kind=get('kind'),hits=get('hits');
   const focusBox=get('focus'),pick=get('pick'),pair=get('pair');
+  // The remark follows the passage text, inside .rest when it belongs to the first passage.
+  const remarkOf=el=>{let n=el.nextElementSibling.nextElementSibling;if(n?.matches('.rest'))n=n.firstElementChild;return n?.matches('.remark')?n:null};
   const index=[...document.querySelectorAll('.status')].map(el=>{
     const id=el.id.slice(1), name=(id[0]==='a'?'Jan ':'Dec ')+id.slice(1)+' · '+el.querySelector('strong').textContent;
-    const line=get(id), text=(name+' '+(el.querySelector('.remark')?.textContent||'')+' '+el.nextElementSibling.textContent).toLowerCase();
-    return {id,name,el,line,text};
+    const line=get(id), note=remarkOf(el), text=(name+' '+(note?.textContent||'')+' '+el.nextElementSibling.textContent).toLowerCase();
+    return {id,name,el,line,text,note};
   });
   const lookup=new Map(index.map(x=>[x.id,x]));
   function search(){
@@ -174,7 +192,7 @@ dialog header select{flex:1;width:100%}
         type.textContent=primary?x.el.dataset.kind.toUpperCase():'SECONDARY CONNECTION';
         col.append(type);
       }
-      const note=x.el.querySelector('.remark');
+      const note=x.note;
       if(note&&(primary||x===both[1]))col.append(note.cloneNode(true));
       col.append(body);pair.append(col);
     }
@@ -193,7 +211,7 @@ dialog header select{flex:1;width:100%}
   get('closePair').onclick=()=>focusBox.close();
   const links=new Map([...document.querySelectorAll('#secs a')].map(a=>[a.hash.slice(1),a]));
   document.getElementById('secs').addEventListener('click',e=>{if(e.target.closest('a')){only.checked=false;set()}});
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#m"],a.away,#human a[href^="#"],a[href="#human"]');if(a){only.checked=false;set()}});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#m"],a.away,#human a[href^="#"],a[href="#human"],a[href="#made"]');if(a){only.checked=false;set()}});
   const secs=[...document.querySelectorAll('.sec')];let on,wait;
   const side=document.querySelector('aside');
   const keep=a=>{const box=a.closest('nav').scrollHeight>a.closest('nav').clientHeight+1?a.closest('nav'):side,r=a.getBoundingClientRect(),b=box.getBoundingClientRect();
