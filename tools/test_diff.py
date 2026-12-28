@@ -71,9 +71,28 @@ class DiffTests(unittest.TestCase):
         self.assertIn('id="b457"', self.row('a774'))
         self.assertIn('id="b155"', self.row('a265'))
         self.assertIn('class="old none"', self.row('b493'))
-        self.assertIn('class="new none"', self.row('a414'))
+        self.assertIn('class="new none"', self.row('a481'))
+        self.assertIn('id="b220"', self.row('a414'))
         self.assertNotIn('<mark>', self.row('b181'))
-        self.assertIn('Thematic comparison', self.row('b181'))
+        self.assertIn('Reframed', self.row('b181'))
+
+    def test_semantic_links(self):
+        labels = dict(re.findall(r'class="status" id="t([ab]\d+)"(.*?)</div>', self.page))
+        self.assertEqual(len(labels), 660)
+        for src, label in labels.items():
+            self.assertRegex(label, r'<strong>[^<]+</strong>')
+            for dest in re.findall(r'href="#([ab]\d+)"', label):
+                self.assertNotEqual(src[0],dest[0])
+                self.assertIn(f'href="#{src}"', labels[dest])
+        for line in (ROOT / 'tools/january.tsv').read_text(encoding='utf8').splitlines():
+            n,theme,dests,kind,_ = line.split('\t')
+            label = labels['a'+n]
+            self.assertIn(f'data-kind="{kind}"', label)
+            self.assertIn(html.escape(theme), label)
+            if dests != '-':
+                self.assertIn(f'id="b{dests.split(",")[0]}"', self.row('a'+n))
+                for dest in dests.split(','):
+                    self.assertIn(f'href="#b{dest}"',label)
 
     def test_reproducible_and_fail_closed(self):
         with TemporaryDirectory() as d:
@@ -81,7 +100,7 @@ class DiffTests(unittest.TestCase):
             (tmp / 'tools').mkdir()
             for path in [*ROOT.glob('2026????-constitution.md'),
                          *(ROOT / 'tools' / f for f in ('build_diff.py', 'sentences.py',
-                                                        'diff_template.html', 'specimen-007.jpg'))]:
+                                                        'diff_template.html', 'specimen-007.jpg', 'january.tsv', 'december.tsv'))]:
                 copyfile(path, tmp / path.relative_to(ROOT))
             cmd = [sys.executable, 'tools/build_diff.py']
             subprocess.run(cmd, cwd=tmp, check=True, stdout=subprocess.DEVNULL)

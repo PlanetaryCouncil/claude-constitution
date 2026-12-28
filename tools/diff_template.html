@@ -67,6 +67,30 @@ main:has(#only:checked) :is(#map,#count,#human),.keys .row:not(.key):not(.contex
 .evidence{text-decoration:underline dotted #9a7400 2px;text-underline-offset:4px}
 .note{grid-column:1/-1;background:#fff9d9;padding:10px 20px;font-size:14px}
 @media(max-width:370px){.bar>div{padding:0 6px;font-size:12px;gap:4px}.bar label{font-size:12px}.bar input{margin-right:3px}}
+#count{grid-template-columns:1fr 1fr}
+.tally{display:flex;flex-wrap:wrap;gap:16px;grid-column:1/-1;background:#f6f6f0;padding:15px}
+.tally b{display:block;font-size:23px;line-height:1.1}
+.status{margin:16px 0 8px;scroll-margin-top:68px;line-height:1.7}
+.status strong{display:block;color:#173f44;font:700 15px/1.35 var(--sans)}
+.status[data-kind=unmatched] strong{color:#744122}
+.remark{font:14px/1.45 var(--sans);color:#27494b;padding:6px 10px;border-left:3px solid #92b5b3;background:#f2f8f7;margin:5px 0}
+button,select,input[type=search]{font:inherit;padding:6px;border:1px solid #b2bdbb;border-radius:4px;background:white;color:var(--ink)}
+button,select{cursor:pointer}button:hover{background:#fff4a3}
+.status button{font:600 12px var(--sans);padding:3px 8px;margin:4px 0;color:#174c4f}
+#find{padding:8px 16px;display:grid;gap:6px}
+#find label{font-weight:bold}#hits{max-height:235px;overflow:auto}
+#hits a{display:block;padding:6px 0;border-bottom:1px solid var(--line)}
+#hits:empty{display:none}
+dialog{width:min(1120px,96vw);max-height:90vh;border:1px solid #aaa;padding:0;color:var(--ink)}
+dialog::backdrop{background:#10181999}
+dialog header{position:sticky;top:0;background:var(--paper-2);padding:12px;display:flex;gap:10px;align-items:center;z-index:2}
+dialog header select{flex:1;width:100%}
+#pair{display:grid;grid-template-columns:1fr 1fr}
+#pair article{padding:18px;overflow-wrap:anywhere;line-height:1.6}
+#pair article+article{border-left:1px solid #ddd}
+#pair h3{margin:8px 0}
+.status:target{outline:2px solid #c8a502;outline-offset:4px}
+@media(max-width:700px){#pair{display:block}dialog header{flex-wrap:wrap}dialog header select{flex-basis:65%}#count{display:block}}
 </style>
 </head>
 <body>
@@ -75,6 +99,10 @@ main:has(#only:checked) :is(#map,#count,#human),.keys .row:not(.key):not(.contex
 <p>December runs in order. January passages are rearranged. Select a line number to read the original.</p>
 <p><del>January</del> and <ins>December</ins> highlights show word differences in closely aligned sentences and corresponding hard constraints. Plain text may also be unpaired. A dotted underline marks a sentence cited by a key change.</p>
 <p>“Key changes only” includes surrounding rules and supporting passages. <a href="#method">How matching works</a></p>
+<div id="find" hidden style="display:none">
+<label for="query">Find a passage</label><input type="search" id="query" placeholder="Theme, phrase or line">
+<select id="kind" aria-label="Relationship"><option value="">All passages</option><option>retained</option><option>expanded</option><option>narrowed</option><option>reframed</option><option>related</option><option>unmatched</option><option value="linked">December with links</option></select>
+<output id="total"></output><div id="hits"></div></div>
 <nav><a class="l1" href="#human">How we got here</a><a class="l1" href="#map">Section map</a></nav>
 <details open><summary>December sections</summary><nav id="secs">{{NAV}}</nav></details>
 <details><summary>Key changes ({{NKEY}})</summary><nav id="keys">{{KEYNAV}}</nav></details>
@@ -92,19 +120,77 @@ main:has(#only:checked) :is(#map,#count,#human),.keys .row:not(.key):not(.contex
 </section>
 <section id="count">{{COUNTS}}</section>
 <section id="map"><h2>Section map</h2>
-<div id="method"><p>January has {{W1}} words and December has {{W2}}. About {{MATCHED}} of January’s body words sit in paragraphs paired with a December passage. This measures placement, not how much meaning survived.</p>
-<p>Editorial pairings are specified in the code. Automatic pairs require at least 0.40 TF-IDF cosine similarity (0.50 for short January passages). Either can be thematic. The table shows up to four leading destinations by January word count. Relative order is estimated from the largest destinations.</p>
-<p>Shared wording means at least one sentence matches closely. We first match identical sentences across the documents, then compare ordered words within each row. Word highlights require an ordered word similarity score of at least 0.62, except for the seven explicitly paired hard constraints. “See also” links connect material across rows. These comparisons cannot establish the authors’ intent or changes in model behaviour.</p></div>
+<div id="method">
+<p>Every body passage has a short theme. AI reviewers using the same model read the text, assigned themes and selected correspondences. These are editorial judgments. Select <b>Compare</b> to isolate any pair or explore a split. The line numbers open the original sources.</p>
+<p><b>Retained</b> means the central point survives. <b>Expanded</b> and <b>narrowed</b> describe scope or detail. <b>Reframed</b> signals a change of emphasis, rationale or formulation. <b>Related</b> means the passages address a common topic without establishing equivalence. <b>Unmatched</b> means no sufficiently specific parallel was identified.</p>
+<p>Labels apply to January’s primary comparison. “See also” links follow secondary connections in both directions. The map counts only primary placements, including related topics. About {{MATCHED}} of January’s body words are in these placements. This percentage measures coverage of the map, not retention of meaning.</p>
+<p>Only the red and green word highlights use similarity. Within a row, ordered sentence pairs need a word similarity score of 0.62, except for the seven explicitly paired hard constraints. Related-only comparisons receive no automatic redline. A wording change alone cannot establish authorial intent or actual model behaviour.</p></div>
 <p>Selected new December headings that also draw on earlier material: {{NEWLIST}}</p>
 <table><thead><tr><th>January headline</th><th class="n">words</th><th>December pairings (% of January section)</th><th>position</th></tr></thead><tbody>{{MAP}}</tbody></table></section>
 <div class="bar"><div>January 2026 <span>{{W1}} words</span></div><div><div>December 2026 <span>{{W2}} words</span></div><label><input type="checkbox" id="only">Key changes only</label></div></div>
 <div id="diff">{{BODY}}</div>
 </main>
+<dialog id="focus" aria-label="Compare passages"><header><select id="pick" aria-label="Choose a linked passage"></select><button id="closePair">Close</button></header><div id="pair"></div></dialog>
 <script>
 {
   const only=document.getElementById('only'),diff=document.getElementById('diff');
   const set=()=>diff.classList.toggle('keys',only.checked);
   only.addEventListener('change',()=>{set();scrollTo(0,0)});set();
+  const get=id=>document.getElementById(id);
+  const find=get('find'),query=get('query'),kind=get('kind'),hits=get('hits');
+  const focusBox=get('focus'),pick=get('pick'),pair=get('pair');
+  const index=[...document.querySelectorAll('.status')].map(el=>{
+    const id=el.id.slice(1), name=(id[0]==='a'?'Jan ':'Dec ')+id.slice(1)+' · '+el.querySelector('strong').textContent;
+    const line=get(id), text=(name+' '+(el.querySelector('.remark')?.textContent||'')+' '+el.nextElementSibling.textContent).toLowerCase();
+    return {id,name,el,line,text};
+  });
+  const lookup=new Map(index.map(x=>[x.id,x]));
+  function search(){
+    hits.replaceChildren();
+    const q=query.value.trim().toLowerCase();
+    const result=index.filter(x=>(!kind.value||x.el.dataset.kind===kind.value)&&
+      (/^\d+$/.test(q)?x.id.slice(1)===q:x.text.includes(q)));
+    get('total').textContent=result.length+' passages';
+    if(!q&&!kind.value)return;
+    for(const x of result){
+      const a=document.createElement('a');a.href='#t'+x.id;a.className='away';a.textContent=x.name;hits.append(a);
+    }
+  }
+  find.hidden=false;find.style.display='';query.oninput=kind.onchange=search;search();
+  function renderPair(base){
+    pair.replaceChildren();
+    const both=[base,lookup.get(pick.value)].sort((a,b)=>a.id.localeCompare(b.id));
+    for(const x of both){
+      const col=document.createElement('article'),src=x.line.cloneNode(true);
+      src.removeAttribute('id');src.className='';src.textContent=x.name.split(' · ')[0]+' ↗';
+      const title=document.createElement('h3');title.textContent=x.el.querySelector('strong').textContent;
+      const body=document.createElement('p');
+      for(const node of [...x.el.nextElementSibling.childNodes].slice(1))body.append(node.cloneNode(true));
+      const primary=both[0].el.querySelector('.away').hash==='#'+both[1].id;
+      if(!primary)body.querySelectorAll('mark').forEach(m=>m.replaceWith(m.textContent));
+      col.append(src,title);
+      if(x===both[0]){
+        const type=document.createElement('b');
+        type.textContent=primary?x.el.dataset.kind.toUpperCase():'SECONDARY CONNECTION';
+        col.append(type);
+      }
+      const note=x.el.querySelector('.remark');
+      if(note&&(primary||x===both[1]))col.append(note.cloneNode(true));
+      col.append(body);pair.append(col);
+    }
+    focusBox.scrollTop=0;
+  }
+  for(const base of index){
+    const targets=[...base.el.querySelectorAll('a.away')].map(a=>lookup.get(a.hash.slice(1)));
+    if(!targets.length)continue;
+    const btn=document.createElement('button');btn.textContent=targets.length===1?'Compare':'Compare ('+targets.length+')';
+    btn.onclick=()=>{
+      pick.replaceChildren(...targets.map(x=>new Option(x.name,x.id)));
+      pick.onchange=()=>renderPair(base);renderPair(base);focusBox.showModal();
+    };
+    base.el.append(btn);
+  }
+  get('closePair').onclick=()=>focusBox.close();
   const links=new Map([...document.querySelectorAll('#secs a')].map(a=>[a.hash.slice(1),a]));
   document.getElementById('secs').addEventListener('click',e=>{if(e.target.closest('a')){only.checked=false;set()}});
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#m"],a.away,#human a[href^="#"],a[href="#human"]');if(a){only.checked=false;set()}});

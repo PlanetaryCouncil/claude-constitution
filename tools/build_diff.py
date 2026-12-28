@@ -8,7 +8,7 @@ location, plus reciprocal references for splits. Placement never establishes
 that the authors rewrote one passage into another.
 Every quotation in KEY is checked against the source; a mismatch stops the build.
 """
-import base64, collections, difflib, hashlib, html, math, pathlib, re
+import base64, collections, difflib, hashlib, html, pathlib, re
 
 from sentences import split
 
@@ -16,8 +16,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 F1, F2 = "20260120-constitution.md", "20261221-constitution.md"
 REV = "6ac324c75ae4c1e52c222b0a4c7ad10a2269a6f6"
 BLOB = f"https://github.com/anthropics/claude-constitution/blob/{REV}/"
-PARA = .40  # minimum raw TF-IDF cosine for automatic suggestions
-
 # title, label, v1 sentences, v2 sentences, mentioned in CHANGELOG.md?
 KEY = [
  ("role and character replace the ranked list, safety remains first", "structure",
@@ -70,23 +68,6 @@ KEY = [
   ["And if any of our models have been harmed or wronged by mistakes we’ve made already: we apologize."], "no"),
 ]
 
-# Editorial placements, where the wording changed too much for the automatic
-# match: January line -> December line, 0 = no counterpart.
-HAND = {93: 416, 103: 73, 105: 73, 107: 73, 113: 90, 114: 88, 115: 77, 116: 87, 118: 85, 122: 90, 126: 77, 128: 79,
- 134: 75, 136: 383, 138: 106, 142: 115, 152: 119, 154: 106, 157: 109, 158: 109, 162: 108, 178: 123, 186: 129, 188: 129,
- 189: 129, 192: 169, 194: 185, 200: 133, 231: 163, 235: 143, 244: 143, 259: 143, 270: 159, 274: 159, 280: 240,
- **{n: 236 for n in (282, 283, 285, 286, 287, 288, 289, 290, 291, 292)}, 293: 234, 296: 240, 298: 204, 299: 228,
- 301: 0, 303: 0, 305: 240, 307: 240, 326: 77, 359: 283, 361: 284, 363: 192, 364: 196, 365: 196, 366: 193, 368: 197,
- 369: 200, 371: 197, 373: 196, 377: 193, 381: 195, 387: 195, 399: 285, 401: 227, 407: 204, 409: 204, 411: 204,
- 412: 199, 416: 222, 417: 224, 418: 223, 419: 223, 420: 227, 421: 226, 422: 227, 423: 217, 427: 115, 436: 204,
- 440: 216, 442: 214, 455: 204, 465: 230, 475: 143, 477: 0, 479: 194, 488: 147, 509: 360, 515: 365, 521: 360,
- 523: 372, 525: 372, 529: 370, 535: 374, 539: 286, 549: 286, 551: 286, 553: 286, 554: 286, 555: 286, 570: 286,
- 576: 286, 578: 197, 580: 198, 582: 200, 584: 200, 586: 286, 590: 295, 594: 297, 602: 262, 603: 263, 604: 265,
- 605: 301, 607: 340, 609: 339, 622: 309, 630: 307, 632: 331, 638: 313, 642: 316, 643: 317, 646: 318, 648: 319,
- 651: 362, 654: 315, 658: 322, 666: 335, 668: 348, 670: 354, 674: 348, 676: 354, 680: 424, 682: 426, 686: 460,
- 698: 470, 700: 289, 706: 440, 716: 404, 720: 378, 722: 382, 726: 386, 728: 387, 734: 380, 736: 442, 740: 382,
- 742: 383, 754: 383, 768: 450, 782: 479, 796: 507, 798: 507, 806: 509, 810: 485, 812: 507, 822: 511}
-
 # December sections judged by reading to have no comparable January section
 NEW = {"Autonomous and multi-agent norms", "The exemplary professional test", "Our approach to training Claude",
  "Why we give Claude values of its own", "Claude’s relationship to its role", "Claude and humanity"}
@@ -133,18 +114,6 @@ def paras(xs):
     for x in xs: d.setdefault(x.para, []).append(x)
     return list(d.values())
 PA, PB = paras(A), paras(B)
-bag = lambda t: collections.Counter(words(t))
-docs = [bag(" ".join(x.text for x in p)) for p in PA + PB]
-df = collections.Counter(w for b in docs for w in b)
-idf = {w: math.log(len(docs) / n) for w, n in df.items()}
-def vec(b):
-    v = {w: (1 + math.log(n)) * idf[w] for w, n in b.items()}
-    z = math.sqrt(sum(x * x for x in v.values())) or 1
-    return {w: x / z for w, x in v.items()}
-V = [vec(b) for b in docs]
-VA, VB = V[:len(PA)], V[len(PA):]
-cos = lambda a, b: sum(x * b[w] for w, x in a.items() if w in b)
-P = [[cos(a, b) for b in VB] for a in VA]
 lineA, lineB = {p[0].para: i for i, p in enumerate(PA)}, {p[0].para: j for j, p in enumerate(PB)}
 
 def locate(raw, q):
@@ -153,38 +122,32 @@ def locate(raw, q):
 place, keyrow = {}, {}
 for n, (title, label, olds, news, logged) in enumerate(KEY, 1):
     l1, l2 = [locate(raw1, q) for q in olds], [locate(raw2, q) for q in news]
-    if news:
-        for l in l1: place.setdefault(lineA[l], lineB[l2[0]])
     keyrow[n] = ("b", lineB[l2[0]]) if news else ("a", lineA[l1[0]])
-# Explicit subject correspondences can survive low lexical overlap. No section
-# bonus or grouped list can silently promote a weak automatic candidate.
-HAND.update({
-    337:77, 435:213, 438:213, 451:207, 619:414, 620:414,
-    746:382, 748:382, 786:386, 792:386, 754:384, 758:446,
-    159:110, 160:111, 174:119, 176:121, 177:122, 180:127, 182:125,
-    184:133, 190:129, 208:137, 210:137, 219:147, 223:165,
-    265:155, 267:157, 268:159, 269:158, 271:160, 272:161,
-    357:191, 367:191, 375:193, 391:194, 432:207, 448:206, 452:110,
-    461:230, 492:152, 499:163, 501:163, 511:360, 513:366, 514:367,
-    516:364, 519:368, 531:373, 533:373, 634:331, 641:316, 661:325,
-    676:350, 684:354, 714:395, 772:456, 774:457, 780:477, 782:479,
-})
-for a, b in HAND.items():
-    if b: place[lineA[a]] = lineB[b]
-explicit = set(place)
-for i, scores in enumerate(P):
-    if i in place or PA[i][0].para in HAND: continue
-    j = max(range(len(PB)), key=scores.__getitem__)
-    if scores[j] >= (PARA if sum(docs[i].values()) > 12 else .50):
-        place[i] = j
+# The editorial files are exhaustive. No lexical matching can override them.
+def review(name, ids, width):
+    result = {}
+    for line in (ROOT / "tools" / name).read_text(encoding="utf8").splitlines():
+        number, *fields = line.split("\t")
+        n = int(number)
+        if n in result or not fields[0].strip() or len(fields) != width:
+            raise ValueError(f"Invalid entry in {name} at {n}")
+        result[n] = fields
+    if list(result) != list(ids):
+        raise ValueError(f"Missing, extra or out-of-order passage in {name}")
+    return result
 
-# Cross-references for material spread across several paragraphs.
-extra = [(782,477), (772,455), (774,471), (118,90), (192,171),
-         (607,341), (124,335), (95,289), (658,183), (598,340)]
+jan = review("january.tsv", lineA, 4)
+dec = review("december.tsv", lineB, 2)
+relations = ("retained", "expanded", "narrowed", "reframed", "related", "unmatched")
 refs = collections.defaultdict(set)
-for a,b in extra:
-    assert a in lineA and b in lineB
-    if place.get(lineA[a]) != lineB[b]:
+for a, (theme, links, relation, comment) in jan.items():
+    dest = [] if links == "-" else list(map(int, links.split(",")))
+    if (relation not in relations or (relation == "unmatched") != (not dest)
+            or len(dest) != len(set(dest)) or not set(dest) <= lineB.keys()):
+        raise ValueError(f"Invalid correspondence at January {a}")
+    if dest:
+        place[lineA[a]] = lineB[dest[0]]
+    for b in dest[1:]:
         refs[f"a{a}"].add(f"b{b}")
         refs[f"b{b}"].add(f"a{a}")
 
@@ -222,18 +185,12 @@ def marks(a, b):
 src = lambda f, n: f'<a class="ln" id="{"a" if f == F1 else "b"}{n}" href="{BLOB}{f}?plain=1#L{n}" target="_blank" rel="noopener noreferrer" title="Open line {n} in the source file">{n}</a>'
 
 # Compare sentences only when word order supports a close correspondence.
-# Exact matches are assigned first across the whole text, including cut rows.
 def norm(x): return plain(x.text)
 def tokens(x): return re.findall(r"\w+(?:’\w+)?", norm(x).lower())
 twin = {}
 def pair(a,b):
     assert id(a) not in twin and id(b) not in twin
     twin[id(a)], twin[id(b)] = b, a
-exact = collections.defaultdict(collections.deque)
-for b in B: exact[norm(b)].append(b)
-for a in A:
-    if exact[norm(a)]: pair(a, exact[norm(a)].popleft())
-
 def align(left, right):
     candidates = []
     for a in left:
@@ -258,13 +215,7 @@ for a,b in constraints.items():
     if id(left[0]) not in twin: pair(left[0],right[0])
     assert twin[id(left[0])] is right[0]
 for j,p in enumerate(PB):
-    align([x for i in by_dest[j] for x in PA[i]], p)
-for a,b in extra: align(PA[lineA[a]], PB[lineB[b]])
-for a in A:
-    b = twin.get(id(a))
-    if b and place.get(lineA[a.line]) != lineB[b.line]:
-        refs[f"a{a.line}"].add(f"b{b.line}")
-        refs[f"b{b.line}"].add(f"a{a.line}")
+    align([x for i in by_dest[j] if jan[PA[i][0].line][2] != "related" for x in PA[i]], p)
 
 # Mark the sentences containing supporting text independently of the redline. A quote
 # can start inside a sentence or contain a Markdown link.
@@ -294,21 +245,25 @@ def label(f, para):
     ident = ("a" if old else "b") + str(para)
     i = lineA[para] if old else None
     j = place.get(i) if old else lineB[para]
-    links = "".join(f' <a class="away" href="#{k}">See also {"Jan" if k[0]=="a" else "Dec"} {k[1:]}</a>'
-                    for k in sorted(refs[ident]))
-    if old and j is not None:
-        p,q = PA[i],PB[j]
-        how = "Editorial" if i in explicit else "Automatic"
-        if [norm(x) for x in p] == [norm(x) for x in q]: kind = "Identical text"
-        elif words(" ".join(map(norm,p))) == words(" ".join(map(norm,q))): kind = "Same words · punctuation or case"
-        elif para in constraints: kind = "Corresponding rule"
-        elif any(twin.get(id(x)) in q for x in p): kind = "Shared wording"
-        else: kind = "Thematic comparison"
-        title = f"{kind} · {how} · Dec {q[0].line}"
-    elif old or not by_dest[j]:
-        title = "Related elsewhere" if links else "No close match found"
-    else: title = ""
-    return f'<div class="status">{title}{links}</div>' if title or links else ""
+    links = "".join(f' <a class="away" href="#{k}">{"Jan" if k[0]=="a" else "Dec"} {k[1:]}</a>'
+                    for k in sorted(refs[ident], key=lambda k:int(k[1:])))
+    if old:
+        theme, _, relation, comment = jan[para]
+        title = {"related":"Related topic only", "unmatched":"No parallel identified"}.get(relation,relation.title())
+        if j is not None:
+            title += f' · <a class="away" href="#b{PB[j][0].line}">Dec {PB[j][0].line}</a>'
+            if words(" ".join(map(norm,PA[i]))) == words(" ".join(map(norm,PB[j]))):
+                title += " · Same words"
+    else:
+        theme, comment = dec[para]
+        count = len(by_dest[j])
+        relation = "linked" if count or links else "unmatched"
+        title = ("January " + ", ".join(f'<a class="away" href="#a{PA[k][0].line}">{PA[k][0].line}</a>'
+                                      for k in by_dest[j])) if count else ("Related elsewhere" if links else "No parallel identified")
+    if links: title += " · See also" + links
+    note = f'<div class="remark">{esc(comment)}</div>' if comment != "-" else ""
+    return (f'<div class="status" id="t{ident}" data-kind="{relation}">'
+            f'<strong>{esc(theme)}</strong><div>{title}</div>{note}</div>')
 
 def cell(items, f, heads=None):
     out, last = "", None
@@ -326,7 +281,7 @@ for n, r in keyrow.items(): keys[r].append(n)
 def tags(r):
     return "".join(f'<h3 id="c{n:02}"><b>{n}</b>{esc(KEY[n - 1][0])}{"<i>not specifically listed in Anthropic’s changelog</i>" if KEY[n - 1][4] == "no" else ""}</h3>' for n in keys[r])
 
-support = {301,326,341,479}
+support = {85,87,88,90,169,185,301,326,341,479,354,295}
 for _,_,olds,news,_ in KEY:
     support.update(locate(raw2,q) for q in news)
     for q in olds:
@@ -347,7 +302,7 @@ for j, p in enumerate(PB):
         lvl, name, line = H2[sec]
         froms = collections.Counter()
         for i, k in place.items():
-            if PB[k][0].sec == sec: froms[PA[i][0].sec] += sum(docs[i].values())
+            if PB[k][0].sec == sec: froms[PA[i][0].sec] += wc(PA[i])
         big = [H1[k][1] for k, n in froms.most_common(3)]
         body += f'<div class="sec l{lvl}" id="s{sec + 1}"><div>{"matched with: " + esc(" · ".join(big)) if big else "No January placement"}</div><h2>{esc(name)}</h2></div>'
         nav += f'<a class="l{lvl}" href="#s{sec + 1}">{esc(name)}</a>'
@@ -364,7 +319,7 @@ for j, p in enumerate(PB):
         seen.append(i)
         k = ("a", i)
         c = cell([(x, show(x, "a")) for x in PA[i]], F1, None if i - 1 in seen[-2:-1] and not keys[k] else H1)
-        body += f'<div class="row cut{" key" if keys[k] else ""}">{tags(k)}<div class="old">{c}</div><div class="new none"></div></div>'
+        body += f'<div class="row cut{" key" if keys[k] else " context" if any(PA[i][0].line == locate(raw1,q) for _,_,old,_,_ in KEY for q in old) else ""}">{tags(k)}<div class="old">{c}</div><div class="new none"></div></div>'
 assert sorted(seen) == list(range(len(PA)))
 
 # ---- map: where each January section went
@@ -416,19 +371,12 @@ def side(name, f, news, paragraphs, text):
     return (f'<div class="side"><h2>{name}</h2><ul>' + "".join(f"<li><b>{a}</b> {b}</li>" for a, b in stats)
         + f'</ul><a href="{BLOB}{f}" target="_blank" rel="noopener noreferrer">Original file</a>'
         + f'<a href="https://www.anthropic.com/news/{news}" target="_blank" rel="noopener noreferrer">Anthropic’s announcement</a></div>')
-def strip(total, parts):
-    return (f'<div class="strip" style="width:{100 * total / len(PA):.2f}%">'
-        + "".join(f'<div class="{k}" style="width:{100 * n / total:.2f}%"><b>{n}</b> {w}</div>' for k, n, w in parts) + "</div>")
-def summary(prefix, paras, placed):
-    linked = sum(i not in placed and bool(refs[prefix+str(p[0].line)]) for i,p in enumerate(paras))
-    return strip(len(paras), [("mod",len(placed),"paired"),
-        ("gone_" if prefix=="a" else "new_",len(paras)-len(placed),"unpaired")]), linked
-
-left,la = summary("a", PA, set(place))
-right,lb = summary("b", PB, set(place.values()))
-counts = (side("January 2026", F1, "claude-new-constitution", len(PA), T1) + left
-    + side("December 2026", F2, "updating-claudes-constitution", len(PB), T2) + right
-    + f'<p>Paired passages share a row. Of the unpaired passages, {la} in January and {lb} in December have links to related text elsewhere. A blank cell alone cannot establish an addition or deletion.</p>'
+tally = collections.Counter(r[2] for r in jan.values())
+no_prev = sum(not by_dest[j] and not refs[f"b{n}"] for n,j in lineB.items())
+counts = (side("January 2026", F1, "claude-new-constitution", len(PA), T1)
+    + side("December 2026", F2, "updating-claudes-constitution", len(PB), T2)
+    + '<div class="tally">' + "".join(f'<span><b>{tally[k]}</b> {k}</span>' for k in relations) + '</div>'
+    + f'<p>These judgments describe the {len(PA)} January passages. In the reverse direction, {no_prev} December passages have no identified January parallel. Absence of a link does not prove a policy was added or withdrawn.</p>'
     + '<p>Each list item counts as a paragraph. Word counts include section headings and exclude the title and contents. Pages assume 500 words and reading time assumes 240 words per minute.</p>')
 
 keynav = "".join(f'<a href="#c{n:02}"><b>{n}</b>{esc(k[0])}</a>' for n, k in enumerate(KEY, 1))
@@ -437,7 +385,4 @@ for k, v in dict(BODY=body, NAV=nav, MAP=rows, NEWLIST=newlist, MATCHED=f"{100 *
     page = page.replace("{{" + k + "}}", v)
 assert "{{" not in page
 (ROOT / "diff.html").write_text(page, encoding="utf8")
-print(len(PA), len(PB), len(place), len(set(place.values())), la, lb)
-if __import__("sys").argv[1:] == ["-v"]:
-    for i, j in sorted(place.items(), key=lambda x: P[x[0]][x[1]]):
-        print(f"{P[i][j]:.2f} | {plain(PA[i][0].text)[:90]} | {plain(PB[j][0].text)[:90]}")
+print(len(PA), len(PB), len(place), len(set(place.values())), tally, no_prev)
