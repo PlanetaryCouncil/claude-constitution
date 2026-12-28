@@ -109,6 +109,17 @@ dialog header select{flex:1;width:100%}
 @media(min-width:701px){.bar>div{padding-left:78px}}
 @media(max-width:1300px){.bar span{display:none}}
 @media(max-width:700px){:root{--top:66px}.old,.new,.sec>div,.sec h2{padding-left:64px}.ln{font-size:10.5px}.bar{grid-template-columns:1fr 1fr}.bar>div{display:block;line-height:1.5}.bar label{font-size:12px}}
+@media(min-width:701px){
+  /* Share tracks so both columns reflow together as the text wraps. */
+  .merged>.old,.merged>.new{grid-row:span var(--tracks)}
+  .merged>.old>*{grid-row:var(--track)}
+  .merged>.old>.status:not(:first-of-type){margin-top:16px}
+  .merged>.new>p{grid-row:3/-2;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+  .merged>.new>p>span{grid-row:var(--track)}
+  .merged>.new>.rest{grid-row:-2/-1}
+  #pair article{display:grid;grid-row:span 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+  #pair article>p{grid-row:5}
+}
 </style>
 </head>
 <body>
@@ -181,6 +192,69 @@ dialog header select{flex:1;width:100%}
     const text=(theme+' '+(note?.textContent||'')+' '+el.nextElementSibling.textContent).toLowerCase();
     return {id,el,line,text,note,get num(){return line.textContent},get cite(){return (id[0]==='a'?'Jan ':'Dec ')+line.textContent},get name(){return this.cite+' · '+theme}};
   });
+  // Manually reviewed sentence starts in December, keyed to January passages.
+  // Keep the original layout if an anchor or source passage changes.
+  const merges={
+    '22':[['34'],['40','Claude should also be suspicious']],
+    '24':[['43'],['44','Operators should receive']],
+    '27':[['53'],['54','We will try to provide'],['54-A','If there is no operator prompt'],['54-C','If there is an operator prompt'],['54-C-1','For example, if the operator prompt']],
+    '31':[['48'],['119','These adjustments'],['61','We want both operators']],
+    '41-C':[['28'],['29','In general, we want Claude'],['30','Here Claude can draw']],
+    '54-E':[['82'],['90','Truth-seeking can also take courage']],
+    '55':[['76'],['77','Here we are especially interested']],
+    '75-A':[['123'],['124','Claude shouldn’t weigh'],['125','Faced with a seemingly']],
+    '77-A':[['195'],['196','Claude should resist attempts']],
+    '77-C':[['197'],['200','Our training methods are imperfect']],
+    '77-D':[['201'],['214','We recognize the possibility']],
+    '85':[['157-A'],['157-B','This includes any kind'],['158','It’s unlikely that'],['157-C','Avoiding global takeover']],
+    '115':[['216'],['215','To this end'],['217','We know that Claude’s endorsement'],['222','But where Claude disagrees']],
+    '116':[['218'],['219','One ongoing uncertainty'],['220','The hard constraints'],['224','And the relationship']],
+    '117':[['225'],['227','But the legal sense'],['228','In this sense, we hope']]
+  };
+  function alignMerge(id,parts){
+    const p=get('dec-'+id),row=p?.closest('.row'),old=row?.querySelector('.old');
+    if(!old||!p.firstElementChild?.matches('.ln'))return;
+    const items=new Map();
+    let heading;
+    for(const el of old.querySelectorAll('h4,.status')){
+      if(el.matches('h4')){heading=el;continue}
+      const body=el.nextElementSibling;
+      items.set(body.id.slice(4),{heading,el,body,note:remarkOf(el)});
+    }
+    const text=p.textContent.slice(p.firstElementChild.textContent.length);
+    const cuts=parts.map(([key,phrase],i)=>items.has(key)?(i?text.indexOf(phrase):0):-1);
+    if(cuts.some((n,i)=>n<0||(i&&n<=cuts[i-1])))return;
+    // Move existing nodes, retaining IDs, links, word highlights and notes.
+    const ordered=[...new Set([...parts.map(([key])=>key),...items.keys()])];
+    const nodes=[],tracks=new Map();
+    let previous;
+    for(const key of ordered){
+      const {heading,el,body,note}=items.get(key);
+      if(heading&&heading!==previous)nodes.push(nodes.includes(heading)?heading.cloneNode(true):heading);
+      previous=heading;
+      nodes.push(el,body);
+      tracks.set(key,nodes.length-2);
+      if(note)nodes.push(note);
+    }
+    // Split from the end so earlier character offsets stay stable, even in marks.
+    const spans=[];
+    for(let i=parts.length-1;i>=0;i--){
+      const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+      let offset=cuts[i]+p.firstElementChild.textContent.length,node;
+      while((node=walker.nextNode())&&offset>=node.length)offset-=node.length;
+      const range=document.createRange();
+      range.setStart(node,offset);range.setEnd(p,p.childNodes.length);
+      const span=document.createElement('span');
+      span.style.setProperty('--track',tracks.get(parts[i][0]));
+      span.append(range.extractContents());spans.unshift(span);
+    }
+    p.replaceChildren(p.firstElementChild,...spans);
+    nodes.forEach((n,i)=>n.style.setProperty('--track',i+1));
+    old.replaceChildren(...nodes);
+    row.style.setProperty('--tracks',nodes.length+1);
+    row.classList.add('merged');
+  }
+  for(const [id,parts] of Object.entries(merges))alignMerge(id,parts);
   const lookup=new Map(index.map(x=>[x.id,x]));
   const hasNum=(n,q)=>n===q||n.startsWith(q+'(');
   function search(){
