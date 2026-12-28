@@ -344,16 +344,21 @@ newsecs = [k for k in sizeB if H2[k][1] in NEW]
 print("matched", matched, "of", grand, f"{matched / grand:.0%}", "| mostly new:", [(H2[k][1], sizeB[k], round(fresh[k] / sizeB[k], 2)) for k in sizeB])
 newlist = " · ".join(f'<a href="#s{k + 1}">{esc(H2[k][1])}</a> <small>{sizeB[k]:,} words</small>' for k in newsecs)
 
-# ---- the count at the top
+# ---- the count at the top, by paragraph
+whole = lambda p: plain(" ".join(x.text for x in p))
+textA, textB = {whole(p) for p in PA}, {whole(p) for p in PB}
+parA = collections.Counter("same" if whole(p) in textB else "mod" if i in place else "own" for i, p in enumerate(PA))
+parB = collections.Counter("same" if whole(p) in textA else "mod" if group[j] in place.values() else "own" for j, p in enumerate(PB))
 def bar(name, c, own, cls):
     t = sum(c.values())
-    parts = [("same", "word for word the same", c["same"]), ("mod", "reworded", c["mod"]), (cls, own, c["own"])]
-    return (f'<div class="cbar"><div class="chead"><b>{name}</b> {t:,} sentences</div><div class="strip" aria-hidden="true">'
-        + "".join(f'<i class="{k}" style="flex:{n} 0 0"></i>' for k, _, n in parts) + "</div><ul>"
+    parts = [("same", "word for word the same", c["same"]), ("mod", "rewritten", c["mod"]), (cls, own, c["own"])]
+    return (f'<div class="cbar"><div class="chead"><b>{name}</b> {t:,} paragraphs</div><div class="strip" aria-hidden="true">'
+        + "".join(f'<i class="{k}" style="flex:{n} 0 0"></i>' for k, _, n in parts if n) + "</div><ul>"
         + "".join(f'<li><i class="{k}"></i><b>{n:,}</b> {w} <small>{100 * n / t:.0f}%</small></li>' for k, w, n in parts) + "</ul></div>")
-counts = bar("December", countB, "new", "new_") + bar("January", countA, "removed", "gone_")
-near = sum(1 for old, new in rows_ if old for x in new if id(x) not in twin)
-counts += f'<p>“New” means new wording, not always a new idea: {near} of the {countB["own"]} new sentences sit beside a January passage on the same subject. The same and reworded counts can differ between the two versions because some sentences were split or merged.</p>'
+counts = bar("December", parB, "new", "new_") + bar("January", parA, "removed", "gone_")
+counts += (f'<p>“Rewritten” means the other version has a passage on the same subject, matched partly by hand. The two counts differ because several January paragraphs were often merged into one. Each list item counts as a paragraph.</p>'
+    f'<p>By sentence: {countB["same"]} are word for word the same. December has {countB["mod"]} reworded and {countB["own"]} newly written; {countA["own"]} January sentences are gone.</p>')
+print("paragraphs", dict(parA), dict(parB), [whole(p)[:80] for p in PB if whole(p) in textA])
 
 keynav = "".join(f'<a href="#c{n:02}"><b>{n}</b>{esc(k[0])}</a>' for n, k in enumerate(KEY, 1))
 page = pathlib.Path(__file__).with_name("diff_template.html").read_text(encoding="utf8")

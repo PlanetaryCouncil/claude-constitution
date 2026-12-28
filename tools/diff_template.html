@@ -33,7 +33,7 @@ aside nav b{display:inline-block;width:24px;color:var(--accent)}
 .row p.li{padding-left:1.1em}.li::before{content:"•";position:absolute;left:0}
 .ln{position:absolute;right:calc(100% + 12px);top:.3em;font:11.5px/1.6 var(--mono);color:#8a8a83;text-decoration:none;white-space:nowrap}.ln:hover{color:var(--accent);text-decoration:underline}
 .old h4{margin:0 0 5px;font-size:14px;font-weight:750;line-height:1.3}.old *+h4{margin-top:18px}h4 a{text-decoration:none}h4 a:hover{text-decoration:underline}
-#count{padding:22px 24px 14px;border-bottom:1px solid var(--line)}#count h2{margin:0 0 12px;font-size:26px;letter-spacing:-.02em}#count p{max-width:90ch;margin:0;color:var(--muted);font-size:14px}
+#count{padding:22px 24px 14px;border-bottom:1px solid var(--line)}#count h2{margin:0 0 12px;font-size:26px;letter-spacing:-.02em}#count p{max-width:90ch;margin:0 0 8px;color:var(--muted);font-size:14px}
 .cbar{margin:0 0 20px}.chead{font-size:15px;margin-bottom:6px}.strip{display:flex;gap:2px;height:16px}.strip i{min-width:4px}
 .cbar ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 32px;font-size:16px}.cbar li b{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-right:3px}.cbar li i{display:inline-block;width:11px;height:11px;margin-right:8px}
 i.same{background:var(--ink)}i.mod{background:#e8c500}i.new_{background:#4fc46c}i.gone_{background:#f2776c}
@@ -61,12 +61,12 @@ main:has(#only:checked) :is(#map,#count),.keys .row:not(.key),.keys .sec{display
 <h1>Claude’s Constitution, side by side</h1>
 <p><del>Red</del> is gone, <ins>green</ins> is new. Darker shades are the exact words changed inside a reworded sentence. Plain text is the same in both.</p>
 <p>December runs in order. January passages sit beside the text they most resemble, so they may be out of order; line numbers open the source. Matching is automatic, with about 150 pairings checked by hand.</p>
-<nav><a class="l1" href="#count">Sentence by sentence</a><a class="l1" href="#map">What moved where</a></nav>
+<nav><a class="l1" href="#count">Paragraph by paragraph</a><a class="l1" href="#map">What moved where</a></nav>
 <h2>Key changes</h2><nav id="keys">{{KEYNAV}}</nav>
 <h2>December sections</h2><nav id="secs">{{NAV}}</nav>
 </aside>
 <main>
-<section id="count"><h2>Sentence by sentence</h2>{{COUNTS}}</section>
+<section id="count"><h2>Paragraph by paragraph</h2>{{COUNTS}}</section>
 <section id="map"><h2>What moved where</h2>
 <p>The document shrank from {{W1}} to {{W2}} words, and its order changed. Each January headline is listed with the December sections that now cover its subject. About {{MATCHED}} of the January text sits in a passage with a December counterpart, usually much shorter; the rest has none.</p>
 <p>December sections with no comparable January section (some pick up a few January points): {{NEWLIST}}</p>

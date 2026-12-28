@@ -1,4 +1,4 @@
-"""One definition of "sentence", shared by build_diff.py and number_constitution.py.
+"""One definition of "sentence", used by build_diff.py.
 
 A sentence ends at . ! or ? (plus any closing quotes, brackets or asterisks) followed by
 a space and a capital letter. Every list item starts a new one. A bold label that opens a
