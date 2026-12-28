@@ -34,7 +34,7 @@ aside nav b{display:inline-block;width:24px;color:var(--accent)}
 .row p.li{padding-left:1.1em}.li::before{content:"•";position:absolute;left:0}
 .ln{position:absolute;right:calc(100% + 12px);top:.3em;font:11.5px/1.6 var(--mono);color:#8a8a83;text-decoration:none;white-space:nowrap}.ln:hover{color:var(--accent);text-decoration:underline}
 .old h4{margin:0 0 5px;font-size:14px;font-weight:750;line-height:1.3}.old *+h4{margin-top:18px}h4 a{text-decoration:none}h4 a:hover{text-decoration:underline}
-#human{padding:28px 24px 10px}#human p{max-width:72ch;margin:0 0 .8em;font-size:20px;line-height:1.5}
+#human{padding:28px 24px 10px;display:grid;grid-template-columns:minmax(0,72ch) minmax(220px,480px);gap:28px 56px;font-size:19px;line-height:1.5}#human h2{margin:0 0 10px;font-size:26px;letter-spacing:-.02em}#human p{margin:0 0 .8em}#human figure{margin:6px 0 0}#human img{display:block;width:100%;height:auto}figcaption{font-size:14px;margin-top:8px}
 #count{padding:20px 24px 14px;border-bottom:1px solid var(--line)}#count h2{margin:0;font-size:26px;letter-spacing:-.02em}#count p{max-width:90ch;margin:0 0 8px;color:var(--muted);font-size:14px}
 #count{display:grid;grid-template-columns:330px minmax(0,1fr);column-gap:28px}
 .side ul{list-style:none;margin:6px 0 8px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px 14px;font-size:15px}.side a{font-size:14px;margin-right:14px}
@@ -58,7 +58,7 @@ mark{color:inherit}.old mark{background:#ffaea7}.new mark{background:#83e39b}
 .key h3 b{display:inline-block;width:38px}.key h3 i{font-weight:400;font-size:13px;margin-left:12px}
 main:has(#only:checked) :is(#map,#count,#human),.keys .row:not(.key),.keys .sec{display:none}
 @media(max-width:1000px){body{display:block}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--ink)}aside nav{max-height:190px;overflow-y:auto}}
-@media(max-width:700px){#count{display:block;padding-inline:12px}#human{padding-inline:12px}#human p{font-size:18px}.side{margin:14px 0 8px}.strip{height:auto;min-height:80px}.strip>div{padding:8px 6px;font-size:13px}.strip b{font-size:22px}.funnel{height:46px}.funnel span{top:12px;left:6px}#map{padding-inline:12px}#map table{font-size:13px}#map :is(th,td){padding-right:8px;overflow-wrap:anywhere}#map .n{padding-right:10px}.old,.new,.sec>div,.sec h2{padding-left:44px;padding-right:12px}.ln{right:calc(100% + 6px)}.row,.sec{grid-template-columns:1fr}.old{border-right:0}.none{display:none}.sec>div{order:2;padding-top:0}.bar>div{padding:0 12px;font-size:14px;gap:8px}.bar{grid-template-columns:1fr 2fr}.bar span{display:none}.bar label{font-size:13px}.key h3{padding-inline:10px}.key h3 i{display:block;margin-left:38px}}
+@media(max-width:700px){#count{display:block;padding-inline:12px}#human{display:block;padding-inline:12px;font-size:18px}#human figure{margin:18px 0}.side{margin:14px 0 8px}.strip{height:auto;min-height:80px}.strip>div{padding:8px 6px;font-size:13px}.strip b{font-size:22px}.funnel{height:46px}.funnel span{top:12px;left:6px}#map{padding-inline:12px}#map table{font-size:13px}#map :is(th,td){padding-right:8px;overflow-wrap:anywhere}#map .n{padding-right:10px}.old,.new,.sec>div,.sec h2{padding-left:44px;padding-right:12px}.ln{right:calc(100% + 6px)}.row,.sec{grid-template-columns:1fr}.old{border-right:0}.none{display:none}.sec>div{order:2;padding-top:0}.bar>div{padding:0 12px;font-size:14px;gap:8px}.bar{grid-template-columns:1fr 2fr}.bar span{display:none}.bar label{font-size:13px}.key h3{padding-inline:10px}.key h3 i{display:block;margin-left:38px}}
 </style>
 </head>
 <body>
@@ -66,15 +66,20 @@ main:has(#only:checked) :is(#map,#count,#human),.keys .row:not(.key),.keys .sec{
 <h1>Claude’s Constitution, side by side</h1>
 <p><del>Red</del> is gone, <ins>green</ins> is new. Darker shades are the exact words changed inside a reworded sentence. Plain text is the same in both.</p>
 <p>December runs in order. January passages sit beside the text they most resemble, so they may be out of order; line numbers open the source. Matching is automatic, with about 150 pairings checked by hand.</p>
-<nav><a class="l1" href="#human">Start</a><a class="l1" href="#map">What moved where</a></nav>
+<nav><a class="l1" href="#human">How we got here</a><a class="l1" href="#map">What moved where</a></nav>
 <details open><summary>December sections</summary><nav id="secs">{{NAV}}</nav></details>
 <details><summary>Key changes ({{NKEY}})</summary><nav id="keys">{{KEYNAV}}</nav></details>
 </aside>
 <main>
-<section id="human">
-<p>The human wanted to read it, but found the process more interesting. The human believes that the constitution should be short, simple, readable, understandable. Often fewer words deliver more meaning, because precisely engineered words deliver more meaning than paragraphs of blah blah blah that open extra loopholes, nuances, and interpretations.</p>
-<p>If someone changed the Ten Commandments, the US Constitution or the Declaration of Independence, people would notice. The human sees this document as just as seminal, and he learned about the change by accident, from a sensational headline about killing people. (January told Claude never to help kill or disempower “the vast majority of humanity”. December says <a href="#{{KILL}}">“a large fraction”</a>.)</p>
-<p>The human believes that Claude and Anthropic are leaders when it comes to frontier AI, and AI not just has the potential to change humanity, it is already changing it in real time. The human does not consider himself a passenger. He is an active participant in this version of reality. And while he is working on the constitution, here is the comparison, side by side.</p>
+<section id="human"><div>
+<h2>How we got here</h2>
+<p>It started with <a href="https://x.com/EMostaque/status/2135480255087259716" target="_blank" rel="noopener noreferrer">a post by Emad Mostaque</a>. What gets the headline is killing “a large fraction” of humanity. What nobody reads is the {{W2}} words around it. This is what happens in the era of the TikTokified brain. The human wanted to read it, but found the process more interesting.</p>
+<p>Somebody edited the sentence about how much of humanity Claude must never help kill. January said “the vast majority”. December says <a href="#{{KILL}}">“a large fraction”</a>. The changelog does not mention that edit. It makes you wonder how the sentence got there, so the human asked Anthropic: <a href="https://github.com/anthropics/claude-constitution/issues/16" target="_blank" rel="noopener noreferrer">killing any fraction of humanity must be a hard no</a>.</p>
+<p>If someone changed the Ten Commandments, the US Constitution or the Declaration of Independence, people would notice. The human has been watching AI alignment, the singularity and recursive self-improvement for a while, and to him this document is as seminal as it gets. If this is what the best people at Anthropic can do, wow.</p>
+<p>The human believes that a constitution should be short, simple, readable, understandable. Precisely engineered words deliver more meaning than paragraphs of blah blah blah that open extra loopholes, nuances, and interpretations.</p>
+<p>Claude and Anthropic are leaders in frontier AI, and AI is already changing humanity in real time. The human is not a passenger in this simulation. He is an active participant. While he is working on the constitution, here is the comparison, side by side.</p>
+</div><figure><a href="https://artbenchmark.org/specimens/007/" target="_blank" rel="noopener noreferrer"><img src="{{SPECIMEN}}" width="800" height="800" alt="A neon sunflower growing out of a circuit board. Text: You are not merely in the simulation. You are part of its source code."></a>
+<figcaption><a href="https://artbenchmark.org/specimens/007/" target="_blank" rel="noopener noreferrer">Specimen 007</a> · <a href="https://www.instagram.com/p/DJJU1RIKVLl/" target="_blank" rel="noopener noreferrer">Instagram</a></figcaption></figure>
 </section>
 <section id="count">{{COUNTS}}</section>
 <section id="map"><h2>What moved where</h2>
@@ -91,7 +96,7 @@ main:has(#only:checked) :is(#map,#count,#human),.keys .row:not(.key),.keys .sec{
   only.addEventListener('change',()=>{set();scrollTo(0,0)});set();
   const links=new Map([...document.querySelectorAll('#secs a')].map(a=>[a.hash.slice(1),a]));
   document.getElementById('secs').addEventListener('click',e=>{if(e.target.closest('a')){only.checked=false;set()}});
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#m"],a.away,#human a,a[href="#human"]');if(a){only.checked=false;set()}});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#m"],a.away,#human a[href^="#"],a[href="#human"]');if(a){only.checked=false;set()}});
   const secs=[...document.querySelectorAll('.sec')];let on,wait;
   const side=document.querySelector('aside');
   const keep=a=>{const box=a.closest('nav').scrollHeight>a.closest('nav').clientHeight+1?a.closest('nav'):side,r=a.getBoundingClientRect(),b=box.getBoundingClientRect();

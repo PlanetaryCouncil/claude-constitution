@@ -9,7 +9,7 @@ wherever it moved to; sentences are then compared inside each row. Every paragra
 of both files appears exactly once.
 Every quotation in KEY is checked against the source; a mismatch stops the build.
 """
-import collections, difflib, html, math, pathlib, re
+import base64, collections, difflib, html, math, pathlib, re
 
 from sentences import split
 
@@ -380,7 +380,7 @@ print("paragraphs", dict(parA), dict(parB), [whole(p)[:80] for p in PB if whole(
 
 keynav = "".join(f'<a href="#c{n:02}"><b>{n}</b>{esc(k[0])}</a>' for n, k in enumerate(KEY, 1))
 page = pathlib.Path(__file__).with_name("diff_template.html").read_text(encoding="utf8")
-for k, v in dict(BODY=body, NAV=nav, MAP=rows, NEWLIST=newlist, MATCHED=f"{100 * matched / grand:.0f}%", KEYNAV=keynav, COUNTS=counts, KILL="c%02d" % next(n for n, k in enumerate(KEY, 1) if "mass killing" in k[0]), W1=f"{len(T1.split()):,}", W2=f"{len(T2.split()):,}", NKEY=str(len(KEY))).items():
+for k, v in dict(BODY=body, NAV=nav, MAP=rows, NEWLIST=newlist, MATCHED=f"{100 * matched / grand:.0f}%", KEYNAV=keynav, COUNTS=counts, SPECIMEN="data:image/jpeg;base64," + base64.b64encode(pathlib.Path(__file__).with_name("specimen-007.jpg").read_bytes()).decode(), KILL="c%02d" % next(n for n, k in enumerate(KEY, 1) if "mass killing" in k[0]), W1=f"{len(T1.split()):,}", W2=f"{len(T2.split()):,}", NKEY=str(len(KEY))).items():
     page = page.replace("{{" + k + "}}", v)
 assert "{{" not in page
 (ROOT / "diff.html").write_text(page, encoding="utf8")
