@@ -120,6 +120,20 @@ dialog header select{flex:1;width:100%}
   #pair article{display:grid;grid-row:span 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
   #pair article>p{grid-row:5}
 }
+@media(max-width:1000px){
+  /* One column: title, introduction, method, then search and contents, then the comparison. */
+  body{display:flex;flex-direction:column;reading-flow:flex-visual}
+  aside,main{display:contents}
+  main>*,aside>*{order:3}
+  aside>h1,aside>h1+p{order:0}
+  aside>h1{margin-top:14px}
+  #human,#made{order:1}
+  aside>:not(h1,h1+p){order:2}
+  aside>h1+p+p{margin-top:18px}
+  aside>details:last-child{border-bottom:1px solid var(--ink)}
+}
+@media(max-width:700px){aside>h1,aside>h1+p{margin-inline:12px}}
+@media(min-width:701px) and (max-width:1000px){#human{grid-template-columns:minmax(0,1fr) 300px}aside>h1,aside>h1+p{margin-inline:24px}}
 </style>
 </head>
 <body>
