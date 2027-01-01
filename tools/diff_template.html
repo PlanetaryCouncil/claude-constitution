@@ -101,7 +101,7 @@ dialog header select{flex:1;width:100%}
 }
 @media(max-width:700px){#news{padding:12px;font-size:16px}#made{padding-inline:12px}}
 .rest>.remark:first-child{margin-top:12px}.rest>h4:first-child{margin-top:18px}
-#news{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;font-weight:500;font-size:16px}#news[hidden]{display:none}#news p{margin:0;max-width:110ch}#news a{font-weight:700}
+#news{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;font-weight:500;font-size:16px}#news[hidden]{display:none}#news p{margin:0;max-width:110ch}#news a{font-weight:700}#news ul{margin:6px 0 0;padding-left:1.2em}
 #shut{flex:none;width:32px;height:32px;padding:0;border:0;background:none;font-size:26px;line-height:1}
 .sn{font-weight:500;opacity:.6}body:has(#pr:not(:checked)) .sn{display:none}
 .row p{scroll-margin-top:110px}.row p:target{outline:2px solid #c8a502;outline-offset:6px}
@@ -137,11 +137,15 @@ dialog header select{flex:1;width:100%}
 </style>
 </head>
 <body>
-<div id="news"><p>This is an independent initiative by <a href="https://planetarycouncil.org" target="_blank" rel="noopener noreferrer">Planetary Council</a>, trying to understand what changed. It is not affiliated with Anthropic.<br>Official announcements: <a href="https://www.anthropic.com/news/claude-new-constitution" target="_blank" rel="noopener noreferrer">January 2026</a> and <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer">December 2026</a>.</p><button id="shut" aria-label="Close this notice">×</button></div>
-<script>try{if(localStorage.getItem('news')==='shut')document.getElementById('news').hidden=true}catch{}</script>
+<div id="news"><div><p>This is an independent initiative by <a href="https://planetarycouncil.org" target="_blank" rel="noopener noreferrer">Planetary Council</a>, trying to understand what changed. It is not affiliated with Anthropic.</p><ul>
+<li>January 2026: <a href="https://www.anthropic.com/news/claude-new-constitution" target="_blank" rel="noopener noreferrer">announcement by Anthropic</a></li>
+<li>December 2026: <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer">updated constitution</a> by Anthropic</li>
+<li>December 2026: public commentary by Mars Robertson, as <a href="https://github.com/anthropics/claude-constitution/issues?q=author%3Amarsrobertson" target="_blank" rel="noopener noreferrer">GitHub issues</a> and a <a href="https://planetarycouncil.org/publications/claude-constitution-reflections.pdf" target="_blank" rel="noopener noreferrer">standalone PDF</a></li>
+</ul></div><button id="shut" aria-label="Close this notice">×</button></div>
+<script>try{if(localStorage.getItem('news-2')==='shut')document.getElementById('news').hidden=true}catch{}</script>
 <aside>
 <h1>Claude’s Constitution, side by side</h1>
-<p>By <a href="https://planetarycouncil.org" target="_blank" rel="noopener noreferrer">Planetary Council</a>, independent of Anthropic.<br>Official: <a href="https://www.anthropic.com/news/claude-new-constitution" target="_blank" rel="noopener noreferrer">January</a> · <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer">December</a></p>
+<p>By <a href="https://planetarycouncil.org" target="_blank" rel="noopener noreferrer">Planetary Council</a>, independent of Anthropic.<br>Official: <a href="https://www.anthropic.com/news/claude-new-constitution" target="_blank" rel="noopener noreferrer">January</a> · <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener noreferrer">December</a><br>Commentary: <a href="https://github.com/anthropics/claude-constitution/issues?q=author%3Amarsrobertson" target="_blank" rel="noopener noreferrer">GitHub issues</a> · <a href="https://planetarycouncil.org/publications/claude-constitution-reflections.pdf" target="_blank" rel="noopener noreferrer">PDF</a></p>
 <p>December runs in order. January passages are rearranged. Numbers such as 74(A) follow our <a href="https://github.com/anthropics/claude-constitution/pull/17" target="_blank" rel="noopener noreferrer">pull request #17</a>. Select one to read the original.</p>
 <p><del>January</del> and <ins>December</ins> highlights show word differences in closely aligned sentences and corresponding hard constraints. Plain text may also be unpaired. A dotted underline marks a sentence cited by a key change.</p>
 <p>“Announced by Anthropic” shows only changes Anthropic names in its announcement or changelog, with the passages around them. <a href="#method">How matching works</a></p>
@@ -323,7 +327,7 @@ dialog header select{flex:1;width:100%}
     for(const e of document.querySelectorAll('[data-alt]'))[e.textContent,e.dataset.alt]=[e.dataset.alt,e.textContent];
     search()};
   pr.addEventListener('change',renumber);renumber();
-  get('shut').onclick=()=>{get('news').hidden=true;try{localStorage.setItem('news','shut')}catch{}};
+  get('shut').onclick=()=>{get('news').hidden=true;try{localStorage.setItem('news-2','shut')}catch{}};
   get('closePair').onclick=()=>focusBox.close();
   const links=new Map([...document.querySelectorAll('#secs a')].map(a=>[a.hash.slice(1),a]));
   // A link to something the filter hides turns the filter off first.
